@@ -22,7 +22,6 @@
 
      /* Wielotonowa paleta pro */
      --ing: #ff6200;
-     --ing-soft: rgba(255, 98, 0, 0.16);
      --emerald: #10b981;
      --emerald-bright: #34d399;
      --emerald-soft: rgba(16, 185, 129, 0.15);
@@ -30,8 +29,6 @@
      --cyan-soft: rgba(6, 182, 212, 0.15);
      --violet: #8b5cf6;
      --violet-soft: rgba(139, 92, 246, 0.16);
-     --amber: #f59e0b;
-     --amber-soft: rgba(245, 158, 11, 0.16);
      --rose: #f43f5e;
      --rose-soft: rgba(244, 63, 94, 0.16);
 
@@ -64,14 +61,8 @@
      overflow-x: hidden;
    }
 
-   .num {
-     font-variant-numeric: tabular-nums;
-   }
-
-   .masked .secret-val {
-     filter: blur(7px);
-     user-select: none;
-   }
+   .num { font-variant-numeric: tabular-nums; }
+   .masked .secret-val { filter: blur(7px); user-select: none; }
 
    /* BANER FIRMOWY TYTUŁOWY */
    .brand-banner {
@@ -87,29 +78,25 @@
    .brand-banner-inner {
      max-width: 1240px;
      margin: 0 auto;
-     padding: 11px 16px;
+     padding: 10px 14px;
      display: flex;
      align-items: center;
      justify-content: space-between;
-     gap: 12px;
+     gap: 10px;
      flex-wrap: wrap;
    }
 
-   .brand-mark {
-     display: flex;
-     align-items: center;
-     gap: 12px;
-   }
+   .brand-mark { display: flex; align-items: center; gap: 11px; }
 
    .brand-badge {
-     width: 42px;
-     height: 42px;
+     width: 40px;
+     height: 40px;
      border-radius: 13px;
      background: linear-gradient(135deg, var(--ing) 0%, #ff8a3d 48%, var(--cyan) 100%);
      display: grid;
      place-items: center;
      font-weight: 950;
-     font-size: 16px;
+     font-size: 15px;
      color: #ffffff;
      box-shadow: 0 8px 24px rgba(255, 98, 0, 0.35);
      flex-shrink: 0;
@@ -124,18 +111,18 @@
    }
 
    .brand-h1 {
-     font-size: 17px;
+     font-size: 16px;
      font-weight: 900;
      letter-spacing: -0.025em;
      line-height: 1.15;
      display: flex;
      align-items: center;
-     gap: 8px;
+     gap: 7px;
      flex-wrap: wrap;
    }
 
    .pro-pill {
-     font-size: 10px;
+     font-size: 9.5px;
      font-weight: 800;
      padding: 2px 7px;
      border-radius: 999px;
@@ -145,12 +132,7 @@
      letter-spacing: 0.06em;
    }
 
-   .banner-controls {
-     display: flex;
-     align-items: center;
-     gap: 8px;
-     flex-wrap: wrap;
-   }
+   .banner-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
    .month-switcher {
      display: inline-flex;
@@ -159,12 +141,12 @@
      background: var(--bg-2);
      border: 1px solid var(--line-hi);
      border-radius: 12px;
-     padding: 3px;
+     padding: 2px;
    }
 
    .month-switcher button {
-     width: 32px;
-     height: 32px;
+     width: 30px;
+     height: 30px;
      border: none;
      border-radius: 9px;
      background: transparent;
@@ -173,22 +155,20 @@
      cursor: pointer;
    }
 
-   .month-switcher button:hover {
-     background: var(--card-hi);
-   }
+   .month-switcher button:hover { background: var(--card-hi); }
 
    .month-title {
-     min-width: 124px;
+     min-width: 112px;
      text-align: center;
      font-weight: 800;
-     font-size: 13px;
-     padding: 0 6px;
+     font-size: 12.5px;
+     padding: 0 5px;
    }
 
    .status-chip {
      font-size: 11px;
      font-weight: 800;
-     padding: 6px 10px;
+     padding: 5px 10px;
      border-radius: 999px;
      border: 1px solid transparent;
      display: inline-flex;
@@ -213,51 +193,54 @@
      color: var(--ink);
      border: 1px solid var(--line-hi);
      border-radius: 11px;
-     padding: 7px 11px;
+     padding: 6px 10px;
      font-size: 12px;
      font-weight: 700;
      cursor: pointer;
      display: inline-flex;
      align-items: center;
-     gap: 6px;
+     gap: 5px;
    }
 
-   .icon-btn:hover {
-     background: var(--card-hi);
-   }
-
-   /* PASEK NAWIGACJI WIDOKÓW */
+   /* ZWARTE ZAKŁADKI MIESZCZĄCE SIĘ NA EKRANIE TELEFONU */
    .view-tabs {
      max-width: 1240px;
-     margin: 12px auto 0;
-     padding: 0 16px;
-     display: flex;
-     gap: 8px;
-     overflow-x: auto;
-     scrollbar-width: none;
-   }
-
-   .view-tabs::-webkit-scrollbar {
-     display: none;
+     margin: 10px auto 0;
+     padding: 0 12px;
+     display: grid;
+     grid-template-columns: repeat(5, 1fr);
+     gap: 6px;
    }
 
    .tab-pill {
      border: 1px solid var(--line);
      background: var(--card);
      color: var(--muted);
-     padding: 9px 14px;
-     border-radius: 13px;
+     padding: 8px 6px;
+     border-radius: 12px;
      font-weight: 800;
-     font-size: 12.5px;
+     font-size: 11px;
      cursor: pointer;
+     text-align: center;
      white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
    }
 
-   .tab-pill:hover {
-     color: var(--ink);
-     border-color: var(--line-hi);
+   @media (min-width: 640px) {
+     .view-tabs {
+       display: flex;
+       gap: 8px;
+       padding: 0 16px;
+     }
+     .tab-pill {
+       padding: 9px 14px;
+       font-size: 12.5px;
+     }
    }
+
+   .tab-pill:hover { color: var(--ink); border-color: var(--line-hi); }
 
    .tab-pill.active {
      color: #fff;
@@ -270,7 +253,7 @@
    .stage {
      max-width: 1240px;
      margin: 0 auto;
-     padding: 14px 16px 48px;
+     padding: 12px 14px 44px;
    }
 
    .view-screen {
@@ -278,19 +261,11 @@
      animation: screenIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
    }
 
-   .view-screen.active {
-     display: block;
-   }
+   .view-screen.active { display: block; }
 
    @keyframes screenIn {
-     from {
-       opacity: 0;
-       transform: translateY(12px) scale(0.99);
-     }
-     to {
-       opacity: 1;
-       transform: translateY(0) scale(1);
-     }
+     from { opacity: 0; transform: translateY(12px) scale(0.99); }
+     to { opacity: 1; transform: translateY(0) scale(1); }
    }
 
    /* HERO KARTA PULPITU */
@@ -301,11 +276,7 @@
      margin-bottom: 14px;
    }
 
-   @media (max-width: 900px) {
-     .hero-grid {
-       grid-template-columns: 1fr;
-     }
-   }
+   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
    .hero-balance {
      position: relative;
@@ -316,18 +287,6 @@
      border-radius: var(--r-xl);
      padding: 20px;
      box-shadow: var(--shadow-xl);
-   }
-
-   .hero-balance::after {
-     content: "";
-     position: absolute;
-     right: -50px;
-     top: -50px;
-     width: 190px;
-     height: 190px;
-     border-radius: 50%;
-     background: radial-gradient(circle, rgba(255, 98, 0, 0.24), transparent 70%);
-     pointer-events: none;
    }
 
    .hero-top-row {
@@ -347,23 +306,16 @@
    }
 
    .hero-amount {
-     font-size: 34px;
+     font-size: 32px;
      font-weight: 950;
      letter-spacing: -0.03em;
      margin: 4px 0 6px;
      line-height: 1.1;
    }
 
-   @media (max-width: 540px) {
-     .hero-amount {
-       font-size: 27px;
-     }
-   }
+   @media (max-width: 540px) { .hero-amount { font-size: 26px; } }
 
-   .hero-sub {
-     font-size: 12.5px;
-     color: var(--muted);
-   }
+   .hero-sub { font-size: 12px; color: var(--muted); }
 
    .hero-metrics {
      display: grid;
@@ -372,11 +324,7 @@
      margin-top: 16px;
    }
 
-   @media (max-width: 540px) {
-     .hero-metrics {
-       grid-template-columns: 1fr;
-     }
-   }
+   @media (max-width: 540px) { .hero-metrics { grid-template-columns: 1fr; } }
 
    .mini-kpi {
      background: rgba(7, 10, 15, 0.58);
@@ -387,22 +335,9 @@
      transition: transform 0.16s ease, border-color 0.2s ease;
    }
 
-   .mini-kpi:hover {
-     transform: translateY(-2px);
-     border-color: var(--line-hi);
-   }
-
-   .mini-kpi-title {
-     font-size: 11px;
-     font-weight: 700;
-     color: var(--muted);
-   }
-
-   .mini-kpi-val {
-     font-size: 17px;
-     font-weight: 900;
-     margin-top: 3px;
-   }
+   .mini-kpi:hover { transform: translateY(-2px); border-color: var(--line-hi); }
+   .mini-kpi-title { font-size: 11px; font-weight: 700; color: var(--muted); }
+   .mini-kpi-val { font-size: 17px; font-weight: 900; margin-top: 3px; }
 
    /* KARTA ZAMKNIĘCIA MIESIĄCA NA PULPICIE */
    .close-month-card {
@@ -442,41 +377,28 @@
      margin-bottom: 14px;
    }
 
-   @media (max-width: 980px) {
-     .dash-tiles {
-       grid-template-columns: repeat(2, 1fr);
-     }
-   }
+   @media (max-width: 980px) { .dash-tiles { grid-template-columns: repeat(2, 1fr); } }
 
    .dash-tile {
      position: relative;
      background: var(--card);
      border: 1px solid var(--line);
      border-radius: var(--r-lg);
-     padding: 16px;
+     padding: 15px;
      text-align: left;
      color: var(--ink);
      cursor: pointer;
-     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
      box-shadow: var(--shadow-card);
    }
 
-   .dash-tile:hover {
-     transform: translateY(-3px);
-     border-color: var(--line-hi);
-   }
-
+   .dash-tile:hover { transform: translateY(-3px); border-color: var(--line-hi); }
    .dash-tile.t-income { border-top: 3px solid var(--emerald); }
    .dash-tile.t-expense { border-top: 3px solid var(--cyan); }
    .dash-tile.t-savings { border-top: 3px solid #facc15; }
    .dash-tile.t-unassigned { border-top: 3px solid var(--rose); }
 
-   .tile-head {
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     margin-bottom: 10px;
-   }
+   .tile-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 
    .tile-icon {
      width: 36px;
@@ -493,31 +415,12 @@
    .t-savings .tile-icon { background: rgba(250, 204, 21, 0.16); color: #fde047; }
    .t-unassigned .tile-icon { background: var(--rose-soft); color: #fda4af; }
 
-   .tile-cta {
-     font-size: 11px;
-     font-weight: 700;
-     color: var(--muted);
-   }
+   .tile-cta { font-size: 11px; font-weight: 700; color: var(--muted); }
+   .tile-name { font-size: 13px; font-weight: 800; color: var(--muted); }
+   .tile-val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+   .tile-foot { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 
-   .tile-name {
-     font-size: 13px;
-     font-weight: 800;
-     color: var(--muted);
-   }
-
-   .tile-val {
-     font-size: 21px;
-     font-weight: 900;
-     margin-top: 2px;
-   }
-
-   .tile-foot {
-     font-size: 11.5px;
-     color: var(--muted);
-     margin-top: 6px;
-   }
-
-   /* PANEL SZYBKIEGO PODGLĄDU PO KLIKNIĘCIU NA PULPICIE */
+   /* PANEL SZYBKIEGO PODGLĄDU */
    .inspector-box {
      background: var(--card-solid);
      border: 1px solid var(--line-hi);
@@ -553,6 +456,37 @@
      font-size: 12.5px;
    }
 
+   /* NAKŁADKA CELEBRACJI NA PULPICIE PO ZAMKNIĘCIU MIESIĄCA */
+   .celebration-modal {
+     position: fixed;
+     inset: 0;
+     z-index: 90;
+     background: rgba(4, 7, 12, 0.82);
+     backdrop-filter: blur(10px);
+     display: none;
+     align-items: center;
+     justify-content: center;
+     padding: 16px;
+   }
+
+   .celebration-modal.open { display: flex; }
+
+   .celebration-card {
+     width: 100%;
+     max-width: 580px;
+     background: linear-gradient(160deg, #101b29 0%, #0b111a 100%);
+     border: 1px solid rgba(250, 204, 21, 0.45);
+     border-radius: var(--r-xl);
+     padding: 20px;
+     box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+     animation: popModal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+   }
+
+   @keyframes popModal {
+     from { opacity: 0; transform: scale(0.92) translateY(14px); }
+     to { opacity: 1; transform: scale(1) translateY(0); }
+   }
+
    /* PODZIAŁ WYDATKÓW NA PÓŁ (50/50 NA DUŻYM EKRANIE) */
    .split-expenses {
      display: grid;
@@ -561,11 +495,7 @@
      align-items: start;
    }
 
-   @media (max-width: 920px) {
-     .split-expenses {
-       grid-template-columns: 1fr;
-     }
-   }
+   @media (max-width: 920px) { .split-expenses { grid-template-columns: 1fr; } }
 
    .panel {
      background: var(--card);
@@ -584,32 +514,13 @@
      border-bottom: 1px solid var(--line-hi);
    }
 
-   .panel-hdr.hdr-income {
-     background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.12));
-   }
+   .panel-hdr.hdr-income { background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.12)); }
+   .panel-hdr.hdr-fixed { background: linear-gradient(90deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.14)); }
+   .panel-hdr.hdr-variable { background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(255, 98, 0, 0.14)); }
+   .panel-hdr.hdr-savings { background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(16, 185, 129, 0.16)); }
 
-   .panel-hdr.hdr-fixed {
-     background: linear-gradient(90deg, rgba(6, 182, 212, 0.22), rgba(59, 130, 246, 0.14));
-   }
-
-   .panel-hdr.hdr-variable {
-     background: linear-gradient(90deg, rgba(139, 92, 246, 0.22), rgba(255, 98, 0, 0.14));
-   }
-
-   .panel-hdr.hdr-savings {
-     background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(16, 185, 129, 0.16));
-   }
-
-   .panel-title {
-     font-size: 14px;
-     font-weight: 900;
-     letter-spacing: -0.01em;
-   }
-
-   .panel-sub {
-     font-size: 11px;
-     color: var(--muted);
-   }
+   .panel-title { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; }
+   .panel-sub { font-size: 11px; color: var(--muted); }
 
    .row-item {
      display: grid;
@@ -620,32 +531,16 @@
      border-bottom: 1px solid var(--line);
    }
 
-   .row-item.no-plan {
-     grid-template-columns: 1fr 112px 96px;
-   }
+   .row-item.no-plan { grid-template-columns: 1fr 112px 96px; }
 
    @media (max-width: 620px) {
-     .row-item {
-       grid-template-columns: 1fr 84px 86px;
-     }
-     .row-item .date-col {
-       grid-column: 1 / -1;
-     }
+     .row-item { grid-template-columns: 1fr 84px 86px; }
+     .row-item .date-col { grid-column: 1 / -1; }
    }
 
-   .row-item:last-child {
-     border-bottom: none;
-   }
-
-   .row-name {
-     font-weight: 700;
-     font-size: 13px;
-   }
-
-   .row-meta {
-     font-size: 11px;
-     color: var(--muted);
-   }
+   .row-item:last-child { border-bottom: none; }
+   .row-name { font-weight: 700; font-size: 13px; }
+   .row-meta { font-size: 11px; color: var(--muted); }
 
    .inp {
      width: 100%;
@@ -659,19 +554,9 @@
      outline: none;
    }
 
-   .inp:focus {
-     border-color: var(--cyan);
-   }
-
-   .inp.amt {
-     text-align: right;
-     font-variant-numeric: tabular-nums;
-   }
-
-   .inp.muted-inp {
-     color: var(--muted);
-     font-weight: 600;
-   }
+   .inp:focus { border-color: var(--cyan); }
+   .inp.amt { text-align: right; font-variant-numeric: tabular-nums; }
+   .inp.muted-inp { color: var(--muted); font-weight: 600; }
 
    .form-strip {
      padding: 12px 14px;
@@ -695,9 +580,7 @@
      transition: transform 0.14s ease, filter 0.15s ease;
    }
 
-   .btn:active {
-     transform: scale(0.98);
-   }
+   .btn:active { transform: scale(0.98); }
 
    .btn.ing {
      background: linear-gradient(135deg, var(--ing), #ff8533);
@@ -724,25 +607,28 @@
      border-color: rgba(244, 63, 94, 0.35);
    }
 
-   /* SCENY ANIMOWANE: KRASNAL + GARNIEC ZŁOTA ORAZ ZŁODZIEJASZEK */
+   /* SCENY ANIMOWANE 2.5D: SKRZAT PRZEBIERAJĄCY NOGAMI + ZŁODZIEJASZEK */
    .anim-stage {
      position: relative;
-     height: 158px;
+     height: 184px;
      border-radius: var(--r-lg);
      background:
-       radial-gradient(420px 140px at 50% 100%, rgba(16, 185, 129, 0.18), transparent 70%),
-       linear-gradient(180deg, #0b111a 0%, #101926 100%);
+       radial-gradient(420px 140px at 65% 100%, rgba(250, 204, 21, 0.20), transparent 70%),
+       radial-gradient(360px 120px at 25% 100%, rgba(16, 185, 129, 0.18), transparent 70%),
+       linear-gradient(180deg, #0a1019 0%, #111c2c 100%);
      border: 1px solid var(--line-hi);
      overflow: hidden;
      display: flex;
      align-items: flex-end;
      justify-content: space-between;
-     padding: 12px 18px;
+     padding: 12px 18px 22px;
    }
+
+   .anim-stage.large-stage { height: 224px; }
 
    .anim-stage.thief-stage {
      background:
-       radial-gradient(420px 140px at 65% 100%, rgba(244, 63, 94, 0.2), transparent 70%),
+       radial-gradient(420px 140px at 65% 100%, rgba(244, 63, 94, 0.22), transparent 70%),
        linear-gradient(180deg, #130b14 0%, #1d101c 100%);
    }
 
@@ -751,88 +637,176 @@
      left: 0;
      right: 0;
      bottom: 0;
-     height: 22px;
-     background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.5));
-     border-top: 1px solid rgba(255,255,255,0.08);
+     height: 24px;
+     background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.65));
+     border-top: 1px solid rgba(255,255,255,0.1);
    }
 
-   .leprechaun-actor {
+   .floor-shadow {
+     position: absolute;
+     bottom: 14px;
+     width: 74px;
+     height: 12px;
+     border-radius: 50%;
+     background: rgba(0, 0, 0, 0.65);
+     filter: blur(3px);
+     z-index: 1;
+   }
+
+   /* RUCH SKRZATA: MARSZ + PRZEBIERANIE NOGAMI + BUJANIE WORKA */
+   .leprechaun-runner {
      position: relative;
-     z-index: 2;
-     width: 96px;
-     height: 112px;
-     transform: translateX(0px);
-     transition: transform 0.2s ease;
+     z-index: 3;
+     width: 112px;
+     height: 132px;
+     transform-origin: bottom center;
    }
 
-   .leprechaun-actor.marching {
-     animation: leprechaunMarch 2.8s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
+   .leprechaun-runner.walking {
+     animation: gnomeWalkSequence 3.6s cubic-bezier(0.32, 0.08, 0.25, 1) forwards;
    }
 
-   @keyframes leprechaunMarch {
+   @keyframes gnomeWalkSequence {
      0%   { transform: translateX(0px) translateY(0px); }
-     20%  { transform: translateX(48px) translateY(-6px); }
-     40%  { transform: translateX(96px) translateY(0px); }
-     60%  { transform: translateX(132px) translateY(-5px); }
-     75%  { transform: translateX(148px) translateY(0px) rotate(-8deg); }
-     90%  { transform: translateX(148px) translateY(0px) rotate(-14deg); }
-     100% { transform: translateX(138px) translateY(0px) rotate(0deg); }
+     15%  { transform: translateX(36px) translateY(-4px); }
+     30%  { transform: translateX(74px) translateY(0px); }
+     45%  { transform: translateX(112px) translateY(-4px); }
+     60%  { transform: translateX(148px) translateY(0px); }
+     72%  { transform: translateX(154px) translateY(-3px) rotate(-4deg); }
+     88%  { transform: translateX(154px) translateY(-3px) rotate(-8deg); }
+     100% { transform: translateX(144px) translateY(0px) rotate(0deg); }
+   }
+
+   .gnome-bob {
+     transform-origin: 56px 96px;
+   }
+
+   .leprechaun-runner.walking .gnome-bob {
+     animation: gnomeBodyBob 0.42s ease-in-out infinite;
+   }
+
+   @keyframes gnomeBodyBob {
+     0%, 100% { transform: translateY(0px) rotate(0deg); }
+     50%      { transform: translateY(-4px) rotate(2deg); }
+   }
+
+   .leg-l, .leg-r { transform-box: fill-box; transform-origin: top center; }
+
+   .leprechaun-runner.walking .leg-l {
+     animation: stepLegL 0.42s ease-in-out infinite;
+   }
+
+   .leprechaun-runner.walking .leg-r {
+     animation: stepLegR 0.42s ease-in-out infinite;
+   }
+
+   @keyframes stepLegL {
+     0%, 100% { transform: rotate(24deg); }
+     50%      { transform: rotate(-26deg); }
+   }
+
+   @keyframes stepLegR {
+     0%, 100% { transform: rotate(-26deg); }
+     50%      { transform: rotate(24deg); }
+   }
+
+   .sack-swing { transform-box: fill-box; transform-origin: top center; }
+
+   .leprechaun-runner.walking .sack-swing {
+     animation: sackPourSwing 3.6s ease-in-out forwards;
+   }
+
+   @keyframes sackPourSwing {
+     0%   { transform: rotate(0deg); }
+     25%  { transform: rotate(9deg); }
+     50%  { transform: rotate(-7deg); }
+     68%  { transform: rotate(-28deg) translate(-4px, -6px); }
+     88%  { transform: rotate(-42deg) translate(-8px, -10px); }
+     100% { transform: rotate(0deg); }
    }
 
    .pot-target {
      position: relative;
-     z-index: 2;
-     width: 92px;
-     height: 92px;
+     z-index: 3;
+     width: 98px;
+     height: 98px;
      display: grid;
      place-items: center;
    }
 
-   .coin-drop {
+   /* KASKADA SPADAJĄCYCH ZŁOTYCH MONET */
+   .coin-stream {
      position: absolute;
-     right: 92px;
-     top: 34px;
-     z-index: 4;
-     width: 14px;
-     height: 14px;
-     border-radius: 50%;
-     background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 70%, #a16207);
-     box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
-     opacity: 0;
+     inset: 0;
+     z-index: 5;
      pointer-events: none;
    }
 
-   .coin-drop.active {
-     animation: coinFall 0.9s ease-in 1.45s forwards;
+   .falling-coin {
+     position: absolute;
+     width: 15px;
+     height: 15px;
+     border-radius: 50%;
+     background: radial-gradient(circle at 30% 30%, #fef9c3, #facc15 62%, #b45309 100%);
+     box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+     opacity: 0;
    }
 
-   @keyframes coinFall {
+   .coin-stream.pouring .c1 { right: 56px; top: 56px; animation: dropCoin1 0.85s ease-in 2.15s forwards; }
+   .coin-stream.pouring .c2 { right: 48px; top: 52px; animation: dropCoin2 0.85s ease-in 2.38s forwards; }
+   .coin-stream.pouring .c3 { right: 64px; top: 58px; animation: dropCoin3 0.85s ease-in 2.60s forwards; }
+   .coin-stream.pouring .c4 { right: 52px; top: 54px; animation: dropCoin1 0.85s ease-in 2.82s forwards; }
+
+   @keyframes dropCoin1 {
      0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-     75%  { opacity: 1; transform: translate(44px, 56px) scale(0.95); }
-     100% { opacity: 0; transform: translate(52px, 74px) scale(0.5); }
+     80%  { opacity: 1; transform: translate(8px, 68px) scale(0.92); }
+     100% { opacity: 0; transform: translate(12px, 84px) scale(0.5); }
    }
 
-   .thief-actor {
+   @keyframes dropCoin2 {
+     0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+     80%  { opacity: 1; transform: translate(-6px, 66px) scale(0.92); }
+     100% { opacity: 0; transform: translate(-10px, 82px) scale(0.5); }
+   }
+
+   @keyframes dropCoin3 {
+     0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+     80%  { opacity: 1; transform: translate(14px, 64px) scale(0.92); }
+     100% { opacity: 0; transform: translate(18px, 80px) scale(0.5); }
+   }
+
+   /* ZŁODZIEJASZEK 2.5D PRZEBIERAJĄCY NOGAMI */
+   .thief-runner {
      position: relative;
-     z-index: 2;
-     width: 98px;
-     height: 112px;
+     z-index: 3;
+     width: 112px;
+     height: 128px;
      margin-left: auto;
    }
 
-   .thief-actor.stealing {
-     animation: thiefSneak 2.2s ease-in-out infinite;
+   .thief-runner.sneaking { animation: thiefPatrol 3.2s ease-in-out infinite; }
+   .thief-runner.calm { opacity: 0.42; filter: grayscale(0.45); transform: translateX(-14px); }
+
+   @keyframes thiefPatrol {
+     0%, 100% { transform: translateX(0px) translateY(0px); }
+     25%      { transform: translateX(-26px) translateY(-3px); }
+     50%      { transform: translateX(-8px) translateY(0px); }
+     75%      { transform: translateX(12px) translateY(-3px); }
    }
 
-   .thief-actor.calm {
-     opacity: 0.48;
-     transform: translateX(-20px);
+   .thief-leg-l, .thief-leg-r { transform-box: fill-box; transform-origin: top center; }
+
+   .thief-runner.sneaking .thief-leg-l { animation: thiefStepL 0.48s ease-in-out infinite; }
+   .thief-runner.sneaking .thief-leg-r { animation: thiefStepR 0.48s ease-in-out infinite; }
+
+   @keyframes thiefStepL {
+     0%, 100% { transform: rotate(20deg); }
+     50%      { transform: rotate(-22deg); }
    }
 
-   @keyframes thiefSneak {
-     0%, 100% { transform: translateX(0px) rotate(0deg); }
-     35%      { transform: translateX(-28px) translateY(-4px) rotate(-4deg); }
-     70%      { transform: translateX(10px) translateY(0px) rotate(3deg); }
+   @keyframes thiefStepR {
+     0%, 100% { transform: rotate(-22deg); }
+     50%      { transform: rotate(20deg); }
    }
 
    /* STOPKA FIRMOWA */
@@ -862,7 +836,7 @@
      position: fixed;
      right: 16px;
      bottom: 20px;
-     z-index: 80;
+     z-index: 100;
      background: var(--card-solid);
      border: 1px solid var(--emerald);
      color: var(--ink);
@@ -877,10 +851,7 @@
      transition: opacity 0.2s ease, transform 0.2s ease;
    }
 
-   .toast.show {
-     opacity: 1;
-     transform: translateY(0);
-   }
+   .toast.show { opacity: 1; transform: translateY(0); }
 
    textarea {
      width: 100%;
@@ -926,13 +897,13 @@
    </div>
  </header>
 
- <!-- GŁÓWNA NAWIGACJA WIDOKÓW -->
+ <!-- NAWIGACJA WIDOKÓW (5 ZAKŁADEK MIESZCZĄCYCH SIĘ NA TELEFONIE) -->
  <nav class="view-tabs" aria-label="Widoki aplikacji">
    <button type="button" class="tab-pill active" data-view="dashboard">🏠 Pulpit</button>
    <button type="button" class="tab-pill" data-view="income">💶 Wpływy</button>
-   <button type="button" class="tab-pill" data-view="expenses">🧾 Wydatki (Stałe / Zmienne)</button>
-   <button type="button" class="tab-pill" data-view="savings">🍀 Oszczędności &amp; Cel</button>
-   <button type="button" class="tab-pill" data-view="backup">💾 Kopia / Dane</button>
+   <button type="button" class="tab-pill" data-view="expenses">🧾 Wydatki</button>
+   <button type="button" class="tab-pill" data-view="savings">🍀 Skarbiec</button>
+   <button type="button" class="tab-pill" data-view="backup">💾 Dane</button>
  </nav>
 
  <main class="stage">
@@ -998,7 +969,7 @@
        <button type="button" class="dash-tile t-income" onclick="inspectBox('income')">
          <div class="tile-head">
            <span class="tile-icon">💶</span>
-           <span class="tile-cta">Kliknij → szczegóły</span>
+           <span class="tile-cta">Podgląd →</span>
          </div>
          <div class="tile-name">Wpływy (Albert, Ania, 800+)</div>
          <div class="tile-val num secret-val" id="tileIncomeVal">0,00 zł</div>
@@ -1008,7 +979,7 @@
        <button type="button" class="dash-tile t-expense" onclick="inspectBox('expenses')">
          <div class="tile-head">
            <span class="tile-icon">🧾</span>
-           <span class="tile-cta">Kliknij → szczegóły</span>
+           <span class="tile-cta">Podgląd →</span>
          </div>
          <div class="tile-name">Wydatki łącznie</div>
          <div class="tile-val num secret-val" id="tileExpenseVal">0,00 zł</div>
@@ -1018,7 +989,7 @@
        <button type="button" class="dash-tile t-savings" onclick="openView('savings')">
          <div class="tile-head">
            <span class="tile-icon">🍀</span>
-           <span class="tile-cta">Otwórz sejf →</span>
+           <span class="tile-cta">Otwórz →</span>
          </div>
          <div class="tile-name">Oszczędności (Bank + Dom)</div>
          <div class="tile-val num secret-val" id="tileSavingsVal">0,00 zł</div>
@@ -1028,7 +999,7 @@
        <button type="button" class="dash-tile t-unassigned" onclick="inspectBox('unassigned')">
          <div class="tile-head">
            <span class="tile-icon">🕵️</span>
-           <span class="tile-cta">Kliknij → podgląd</span>
+           <span class="tile-cta">Podgląd →</span>
          </div>
          <div class="tile-name">Nieprzypisane poza budżetem</div>
          <div class="tile-val num secret-val" id="tileUnassignedVal">0,00 zł</div>
@@ -1079,7 +1050,6 @@
    <!-- WIDOK 3: WYDATKI (PODZIELONE NA PÓŁ: STAŁE PO LEWEJ, NIESTAŁE PO PRAWEJ) -->
    <section id="view-expenses" class="view-screen">
      <div class="split-expenses">
-       <!-- LEWA STRONA: WYDATKI STAŁE (ARKUSZ) -->
        <div class="panel">
          <div class="panel-hdr hdr-fixed">
            <div>
@@ -1099,7 +1069,6 @@
          </form>
        </div>
 
-       <!-- PRAWA STRONA: WYDATKI NIESTAŁE / BIEŻĄCE Z KALENDARZEM -->
        <div class="panel">
          <div class="panel-hdr hdr-variable">
            <div>
@@ -1121,10 +1090,9 @@
      </div>
    </section>
 
-   <!-- WIDOK 4: OSZCZĘDNOŚCI, KUMULACJA, CEL I ANIMACJE -->
+   <!-- WIDOK 4: SKARBIEC / OSZCZĘDNOŚCI, KUMULACJA, CEL I ANIMACJE 2.5D -->
    <section id="view-savings" class="view-screen">
      <div class="split-expenses">
-       <!-- LEWA: KONTO OKO, GOTÓWKA, KUMULACJA I CEL -->
        <div class="panel">
          <div class="panel-hdr hdr-savings">
            <div>
@@ -1169,105 +1137,93 @@
              </div>
            </div>
 
-           <div style="display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line);">
+           <div style="display:flex;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--line);flex-wrap:wrap;">
              <span class="row-meta" style="white-space:nowrap;">Cel oszczędności (zł):</span>
-             <input type="number" step="100" class="inp amt" id="goalTargetInput" style="max-width:160px;" />
-             <button type="button" class="btn emerald" id="triggerLeprechaunBtn">🍀 Sypnij złoto</button>
+             <input type="number" step="100" class="inp amt" id="goalTargetInput" style="max-width:150px;" />
+             <button type="button" class="btn emerald" id="triggerLeprechaunBtn">🍀 Sypnij złoto teraz</button>
            </div>
          </div>
        </div>
 
-       <!-- PRAWA: SCENY ANIMOWANE (KRASNAL + ZŁODZIEJASZEK) -->
        <div style="display:grid;gap:14px;">
+         <!-- SCENA SKRZATA 2.5D (AUTO CO 30s) -->
          <div class="panel">
            <div class="panel-hdr hdr-income">
              <div>
-               <div class="panel-title">Zielony krasnal &amp; garniec złota</div>
-               <div class="panel-sub">Maszeruje z workiem i sypie złoto przy zamknięciu miesiąca</div>
+               <div class="panel-title">Skrzat 2.5D &amp; garniec złota (auto co 30s)</div>
+               <div class="panel-sub">Przebiera nogami, buja workiem „zł” i wsypuje monety do kociołka</div>
              </div>
              <button type="button" class="btn emerald" id="replayLeprechaunBtn">▶ Odtwórz</button>
            </div>
 
            <div style="padding:12px;">
-             <div class="anim-stage">
-               <div class="coin-drop" id="goldCoin"></div>
-
-               <!-- Postać krasnala w zielonym stroju z workiem -->
-               <div class="leprechaun-actor" id="leprechaunActor" aria-label="Zielony krasnal z workiem złota">
-                 <svg viewBox="0 0 100 115" width="96" height="112">
-                   <!-- Kapelusz -->
-                   <rect x="24" y="6" width="52" height="7" rx="3" fill="#15803d"/>
-                   <path d="M32 6 L36 -2 L64 -2 L68 6 Z" fill="#16a34a"/>
-                   <rect x="32" y="1" width="36" height="4" fill="#facc15"/>
-                   <!-- Głowa i broda -->
-                   <circle cx="50" cy="24" r="12" fill="#fed7aa"/>
-                   <path d="M37 26 Q50 46 63 26 Q60 44 50 46 Q40 44 37 26 Z" fill="#ea580c"/>
-                   <circle cx="46" cy="22" r="1.6" fill="#0f172a"/>
-                   <circle cx="54" cy="22" r="1.6" fill="#0f172a"/>
-                   <!-- Zielony tułów i buty -->
-                   <rect x="36" y="42" width="28" height="32" rx="7" fill="#16a34a"/>
-                   <rect x="36" y="56" width="28" height="5" fill="#1e293b"/>
-                   <rect x="47" y="55" width="6" height="7" rx="1" fill="#facc15"/>
-                   <rect x="39" y="74" width="8" height="24" rx="3" fill="#15803d"/>
-                   <rect x="53" y="74" width="8" height="24" rx="3" fill="#15803d"/>
-                   <ellipse cx="42" cy="100" rx="8" ry="4" fill="#1e293b"/>
-                   <ellipse cx="58" cy="100" rx="8" ry="4" fill="#1e293b"/>
-                   <!-- Worek ze złotem -->
-                   <path d="M64 46 Q84 42 87 64 Q89 80 71 80 Q58 80 61 62 Z" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>
-                   <text x="74" y="68" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900">zł</text>
-                 </svg>
-               </div>
-
-               <!-- Garniec ze złotem -->
-               <div class="pot-target" aria-label="Garniec ze złotem">
-                 <svg viewBox="0 0 100 95" width="90" height="86">
-                   <ellipse cx="50" cy="26" rx="34" ry="8" fill="#facc15"/>
-                   <circle cx="40" cy="25" r="5" fill="#fef08a"/>
-                   <circle cx="52" cy="24" r="5.5" fill="#eab308"/>
-                   <circle cx="62" cy="26" r="4.5" fill="#fde047"/>
-                   <path d="M20 28 Q12 58 28 78 Q50 86 72 78 Q88 58 80 28 Z" fill="#1f2937" stroke="#475569" stroke-width="2.5"/>
-                   <text x="50" y="60" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">GOLD</text>
-                 </svg>
-               </div>
-
-               <div class="ground-line"></div>
-             </div>
+             <div class="anim-stage" id="savingsGnomeStage"></div>
            </div>
          </div>
 
+         <!-- SCENA ZŁODZIEJASZKA 2.5D (AUTO CO 35s PRZY NIEPRZYPISANEJ KWOCIE) -->
          <div class="panel">
            <div class="panel-hdr" style="background:linear-gradient(90deg, rgba(244, 63, 94, 0.22), rgba(245, 158, 11, 0.14));">
              <div>
-               <div class="panel-title">Złodziejaszek kwoty nieprzypisanej</div>
-               <div class="panel-sub" id="thiefStatusDesc">Sprawdza różnicę między wpływami a rozpisanymi wydatkami</div>
+               <div class="panel-title">Złodziejaszek 2.5D nieprzypisanych środków (auto co 35s)</div>
+               <div class="panel-sub" id="thiefStatusDesc">Aktywny, gdy pojawia się nierozpisana kwota poza budżetem</div>
              </div>
              <span class="num secret-val" id="thiefAmtBadge" style="font-size:14px;font-weight:900;color:#fda4af;">0,00 zł</span>
            </div>
 
            <div style="padding:12px;">
              <div class="anim-stage thief-stage">
-               <div style="position:relative;z-index:2;max-width:210px;">
-                 <div style="font-size:12px;font-weight:800;color:#fda4af;" id="thiefHeadline">Czysto w kasie</div>
+               <div style="position:relative;z-index:4;max-width:225px;">
+                 <div style="font-size:12.5px;font-weight:900;color:#fda4af;" id="thiefHeadline">Czysto w kasie</div>
                  <div class="row-meta" id="thiefSubtext">Brak niewyjaśnionej kwoty poza budżetem.</div>
                </div>
 
-               <div class="thief-actor calm" id="thiefActor" aria-label="Złodziejaszek">
-                 <svg viewBox="0 0 100 115" width="94" height="108">
-                   <!-- Czapka i maska -->
-                   <path d="M30 22 Q50 4 70 22 Z" fill="#111827" stroke="#334155" stroke-width="2"/>
-                   <circle cx="50" cy="28" r="13" fill="#fde68a"/>
-                   <rect x="37" y="23" width="26" height="8" rx="3" fill="#0f172a"/>
-                   <circle cx="45" cy="27" r="2" fill="#fff"/>
-                   <circle cx="55" cy="27" r="2" fill="#fff"/>
-                   <!-- Pasiasty sweter -->
-                   <rect x="35" y="42" width="30" height="32" rx="7" fill="#1e293b"/>
-                   <rect x="35" y="48" width="30" height="5" fill="#e2e8f0"/>
-                   <rect x="35" y="59" width="30" height="5" fill="#e2e8f0"/>
-                   <rect x="39" y="74" width="8" height="24" rx="3" fill="#0f172a"/>
-                   <rect x="53" y="74" width="8" height="24" rx="3" fill="#0f172a"/>
-                   <!-- Worek z kasą -->
-                   <path d="M14 50 Q28 45 31 66 Q33 82 16 82 Q6 82 9 64 Z" fill="#7f1d1d" stroke="#f43f5e" stroke-width="2"/>
-                   <text x="19" y="70" text-anchor="middle" fill="#fecdd3" font-size="10" font-weight="900">$</text>
+               <div class="floor-shadow" style="right:28px;"></div>
+
+               <!-- Postać złodziejaszka 2.5D w masce, pasiaku i z worem $ na plecach -->
+               <div class="thief-runner calm" id="thiefActor" aria-label="Złodziejaszek z worem">
+                 <svg viewBox="0 0 120 132" width="112" height="128">
+                   <defs>
+                     <radialGradient id="thiefHeadGrad" cx="40%" cy="35%" r="65%">
+                       <stop offset="0%" stop-color="#fde68a"/>
+                       <stop offset="100%" stop-color="#d97706"/>
+                     </radialGradient>
+                     <linearGradient id="sackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                       <stop offset="0%" stop-color="#e7d3b0"/>
+                       <stop offset="100%" stop-color="#9c7a4c"/>
+                     </linearGradient>
+                   </defs>
+
+                   <!-- Wielki worek z $ na plecach -->
+                   <path d="M58 34 Q96 24 102 62 Q105 88 74 88 Q52 88 55 60 Z" fill="url(#sackGrad)" stroke="#78350f" stroke-width="2.2"/>
+                   <path d="M55 36 L68 28 L66 42 Z" fill="#b45309"/>
+                   <text x="80" y="69" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="950">$</text>
+
+                   <!-- Nogi przebierające -->
+                   <g class="thief-leg-l">
+                     <rect x="44" y="76" width="10" height="36" rx="4" fill="#1e293b"/>
+                     <ellipse cx="48" cy="114" rx="10" ry="4.5" fill="#090d16"/>
+                   </g>
+                   <g class="thief-leg-r">
+                     <rect x="58" y="76" width="10" height="36" rx="4" fill="#0f172a"/>
+                     <ellipse cx="64" cy="114" rx="10" ry="4.5" fill="#090d16"/>
+                   </g>
+
+                   <!-- Tułów w pasiaku -->
+                   <rect x="40" y="45" width="32" height="34" rx="9" fill="#1e293b"/>
+                   <rect x="41" y="51" width="30" height="4.5" fill="#e2e8f0"/>
+                   <rect x="41" y="61" width="30" height="4.5" fill="#e2e8f0"/>
+                   <rect x="41" y="71" width="30" height="4.5" fill="#e2e8f0"/>
+
+                   <!-- Głowa, czapka i maska -->
+                   <circle cx="54" cy="29" r="14" fill="url(#thiefHeadGrad)"/>
+                   <path d="M39 23 Q54 4 69 23 Z" fill="#111827" stroke="#334155" stroke-width="1.6"/>
+                   <rect x="41" y="23" width="27" height="9" rx="4" fill="#090d16"/>
+                   <circle cx="48" cy="27.5" r="2.6" fill="#ffffff"/>
+                   <circle cx="59" cy="27.5" r="2.6" fill="#ffffff"/>
+                   <circle cx="48.5" cy="27.5" r="1.2" fill="#090d16"/>
+                   <circle cx="59.5" cy="27.5" r="1.2" fill="#090d16"/>
+                   <path d="M48 36 Q54 41 61 36" fill="none" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
                  </svg>
                </div>
 
@@ -1300,6 +1256,26 @@
    </section>
  </main>
 
+ <!-- DUŻA SCENA CELEBRACJI NA PULPICIE PO KLIKNIĘCIU "ZAMKNIJ MIESIĄC" -->
+ <div id="celebrationModal" class="celebration-modal" role="dialog" aria-modal="true" aria-labelledby="celTitle">
+   <div class="celebration-card">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+       <div>
+         <div class="brand-eyebrow" style="color:#fde047;">Miesiąc zamknięty · Kumulacja zapisana</div>
+         <div id="celTitle" style="font-size:18px;font-weight:950;">Skrzat niesie złoto do garnca!</div>
+       </div>
+       <button type="button" class="btn" id="closeCelebrationBtn">✕ Zamknij</button>
+     </div>
+
+     <div class="anim-stage large-stage" id="dashboardGnomeStage"></div>
+
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+       <div class="row-meta num secret-val" id="celSummaryText">Skumulowane oszczędności rosną w kolejnych miesiącach.</div>
+       <button type="button" class="btn emerald" id="goToSavingsFromModalBtn">Otwórz Skarbiec →</button>
+     </div>
+   </div>
+ </div>
+
  <!-- STOPKA FIRMOWA -->
  <footer class="dev-footer">
    <div class="dev-signature">
@@ -1309,6 +1285,126 @@
  </footer>
 
  <div id="toast" class="toast"></div>
+
+ <!-- WSPÓLNY SZABLON SCENY SKRZATA 2.5D + GARNIEC -->
+ <template id="gnomeSceneTemplate">
+   <div class="coin-stream">
+     <span class="falling-coin c1"></span>
+     <span class="falling-coin c2"></span>
+     <span class="falling-coin c3"></span>
+     <span class="falling-coin c4"></span>
+   </div>
+
+   <div class="floor-shadow" style="left:28px;"></div>
+   <div class="floor-shadow" style="right:24px;"></div>
+
+   <div class="leprechaun-runner" aria-label="Zielony skrzat z workiem złota">
+     <svg viewBox="0 0 124 138" width="112" height="132">
+       <defs>
+         <linearGradient id="hatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" stop-color="#22c55e"/>
+           <stop offset="55%" stop-color="#15803d"/>
+           <stop offset="100%" stop-color="#052e16"/>
+         </linearGradient>
+         <radialGradient id="skinGrad" cx="38%" cy="32%" r="68%">
+           <stop offset="0%" stop-color="#ffedd5"/>
+           <stop offset="65%" stop-color="#fdba74"/>
+           <stop offset="100%" stop-color="#ea580c"/>
+         </radialGradient>
+         <linearGradient id="beardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" stop-color="#fb923c"/>
+           <stop offset="100%" stop-color="#9a3412"/>
+         </linearGradient>
+         <radialGradient id="goldBagGrad" cx="35%" cy="30%" r="70%">
+           <stop offset="0%" stop-color="#fde68a"/>
+           <stop offset="55%" stop-color="#d97706"/>
+           <stop offset="100%" stop-color="#78350f"/>
+         </radialGradient>
+       </defs>
+
+       <!-- Nogi przebierające w trakcie marszu -->
+       <g class="leg-l">
+         <rect x="38" y="84" width="11" height="32" rx="4.5" fill="#15803d"/>
+         <rect x="39" y="106" width="9" height="8" rx="2" fill="#facc15"/>
+         <path d="M33 114 Q44 111 51 116 Q51 121 33 121 Z" fill="#3f2314"/>
+         <rect x="39" y="114" width="5" height="3" fill="#facc15"/>
+       </g>
+       <g class="leg-r">
+         <rect x="53" y="84" width="11" height="32" rx="4.5" fill="#166534"/>
+         <rect x="54" y="106" width="9" height="8" rx="2" fill="#facc15"/>
+         <path d="M49 114 Q60 111 67 116 Q67 121 49 121 Z" fill="#29160c"/>
+         <rect x="55" y="114" width="5" height="3" fill="#facc15"/>
+       </g>
+
+       <g class="gnome-bob">
+         <!-- Tułów / marynarka 2.5D -->
+         <path d="M32 52 Q51 46 70 52 L74 88 L28 88 Z" fill="url(#hatGrad)" stroke="#14532d" stroke-width="1.6"/>
+         <polygon points="45,51 57,51 59,86 43,86" fill="#fefce8"/>
+         <circle cx="51" cy="60" r="2.2" fill="#facc15"/>
+         <circle cx="51" cy="69" r="2.2" fill="#facc15"/>
+         <!-- Pas ze złotą klamrą -->
+         <rect x="30" y="75" width="42" height="6" rx="2" fill="#1e293b"/>
+         <rect x="46" y="74" width="10" height="8" rx="1.5" fill="none" stroke="#facc15" stroke-width="2.2"/>
+
+         <!-- Worek z "zł" na plecach / ramieniu -->
+         <g class="sack-swing">
+           <path d="M66 42 Q104 34 109 70 Q112 96 82 96 Q60 96 63 68 Z" fill="url(#goldBagGrad)" stroke="#78350f" stroke-width="2"/>
+           <path d="M64 44 L78 35 L76 50 Z" fill="#b45309"/>
+           <text x="86" y="75" text-anchor="middle" fill="#fffbeb" font-size="15" font-weight="950">zł</text>
+         </g>
+
+         <!-- Głowa i ruda broda -->
+         <circle cx="51" cy="34" r="14" fill="url(#skinGrad)"/>
+         <circle cx="42" cy="36" r="4" fill="#fb7185" opacity="0.45"/>
+         <circle cx="60" cy="36" r="4" fill="#fb7185" opacity="0.45"/>
+         <path d="M35 34 Q51 60 67 34 Q63 56 51 58 Q39 56 35 34 Z" fill="url(#beardGrad)"/>
+         <circle cx="46" cy="31" r="2.3" fill="#0f172a"/>
+         <circle cx="56" cy="31" r="2.3" fill="#0f172a"/>
+         <circle cx="45.3" cy="30.2" r="0.8" fill="#ffffff"/>
+         <circle cx="55.3" cy="30.2" r="0.8" fill="#ffffff"/>
+         <ellipse cx="51" cy="35" rx="3.2" ry="2.4" fill="#fb923c"/>
+         <path d="M45 41 Q51 46 57 41" fill="none" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+
+         <!-- Wysoki zielony cylinder skrzata -->
+         <ellipse cx="51" cy="22" rx="23" ry="6" fill="#15803d" stroke="#052e16" stroke-width="1.4"/>
+         <path d="M34 21 L37 3 Q51 0 65 3 L68 21 Z" fill="url(#hatGrad)"/>
+         <rect x="35" y="15" width="32" height="5" fill="#1e293b"/>
+         <rect x="47" y="14" width="8" height="7" rx="1" fill="none" stroke="#facc15" stroke-width="2"/>
+         <!-- Koniczynka na cylindrze -->
+         <circle cx="66" cy="11" r="2.6" fill="#4ade80"/>
+         <circle cx="69" cy="13" r="2.6" fill="#4ade80"/>
+         <circle cx="66" cy="15" r="2.6" fill="#4ade80"/>
+       </g>
+     </svg>
+   </div>
+
+   <!-- Garniec pełen złota 2.5D -->
+   <div class="pot-target" aria-label="Garniec złota">
+     <svg viewBox="0 0 110 105" width="98" height="94">
+       <defs>
+         <radialGradient id="potGrad" cx="35%" cy="30%" r="72%">
+           <stop offset="0%" stop-color="#475569"/>
+           <stop offset="55%" stop-color="#1e293b"/>
+           <stop offset="100%" stop-color="#090d16"/>
+         </radialGradient>
+         <linearGradient id="goldPileGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" stop-color="#fef08a"/>
+           <stop offset="60%" stop-color="#eab308"/>
+           <stop offset="100%" stop-color="#a16207"/>
+         </linearGradient>
+       </defs>
+       <ellipse cx="55" cy="32" rx="34" ry="9" fill="url(#goldPileGrad)"/>
+       <circle cx="42" cy="30" r="6" fill="#fef08a"/>
+       <circle cx="55" cy="28" r="6.5" fill="#facc15"/>
+       <circle cx="68" cy="31" r="5.5" fill="#fde047"/>
+       <path d="M22 34 Q12 68 30 88 Q55 96 80 88 Q98 68 88 34 Z" fill="url(#potGrad)" stroke="#334155" stroke-width="2.2"/>
+       <path d="M28 42 Q23 64 33 78" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+       <text x="55" y="68" text-anchor="middle" fill="#fde047" font-size="12" font-weight="950">GOLD</text>
+     </svg>
+   </div>
+
+   <div class="ground-line"></div>
+ </template>
 
  <script>
    const STORAGE_KEY = "budzet_domowy_pro_ab_v1";
@@ -1424,6 +1520,17 @@
      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
    }
 
+   // Montowanie sceny 2.5D skrzata w dwóch miejscach (Skarbiec + Modal zamknięcia na Pulpicie)
+   function mountGnomeScenes() {
+     const tpl = document.getElementById("gnomeSceneTemplate");
+     ["savingsGnomeStage", "dashboardGnomeStage"].forEach(hostId => {
+       const host = document.getElementById(hostId);
+       if (host && !host.children.length) {
+         host.appendChild(tpl.content.cloneNode(true));
+       }
+     });
+   }
+
    const nowDate = new Date();
    let curYear = nowDate.getFullYear();
    let curMonth = nowDate.getMonth();
@@ -1461,7 +1568,7 @@
      t.textContent = msg;
      t.classList.add("show");
      clearTimeout(showToast._timer);
-     showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+     showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
    }
 
    function openView(viewName) {
@@ -1515,6 +1622,7 @@
    }
 
    function renderAll() {
+     mountGnomeScenes();
      document.getElementById("monthLabel").textContent = `${MONTHS_PL[curMonth]} ${curYear}`;
      const m = ensureMonth();
      const met = computeMonthMetrics(m);
@@ -1526,7 +1634,6 @@
      document.getElementById("closeMonthBtn").style.display = m.closed ? "none" : "inline-flex";
      document.getElementById("reopenMonthBtn").style.display = m.closed ? "inline-flex" : "none";
 
-     // Hero i KPI
      document.getElementById("heroNetVal").textContent = fmtPLN(met.netBalance);
      document.getElementById("heroSubInfo").textContent =
        `Wpływy: ${fmtPLN(met.totalIncome)} · Wydatki: ${fmtPLN(met.totalExpenses)} · Plan wpływów: ${fmtPLN(met.baseIncPlan)}`;
@@ -1534,7 +1641,6 @@
      document.getElementById("kpiExpenses").textContent = fmtPLN(met.totalExpenses);
      document.getElementById("kpiUnassigned").textContent = fmtPLN(met.unassigned);
 
-     // Cel oszczędności
      const goalTarget = Math.max(1, Number(state.goalTarget) || 50000);
      const pct = Math.min(100, Math.max(0, (met.totalSavings / goalTarget) * 100));
      document.getElementById("heroTotalSavings").textContent = fmtPLN(met.totalSavings);
@@ -1543,7 +1649,6 @@
        `Cel: ${fmtPLN(goalTarget)} · OKO: ${fmtPLN(met.cumOko)} + Gotówka: ${fmtPLN(met.cumCash)}`;
      document.getElementById("goalBarFill").style.width = `${pct}%`;
 
-     // Kafelki
      document.getElementById("tileIncomeVal").textContent = fmtPLN(met.totalIncome);
      document.getElementById("tileIncomeFoot").textContent = `Plan bazowy: ${fmtPLN(met.baseIncPlan)}`;
      document.getElementById("tileExpenseVal").textContent = fmtPLN(met.totalExpenses);
@@ -1554,7 +1659,7 @@
      document.getElementById("tileUnassignedFoot").textContent =
        met.unassigned > 0 ? "Złodziejaszek czuwa nad różnicą!" : "Budżet rozpisany w całości";
 
-     // Wpływy widok
+     // Wpływy
      document.getElementById("incomeTotalHeader").textContent = fmtPLN(met.totalIncome);
      document.getElementById("baseIncomesList").innerHTML = (m.baseIncomes || []).map(r => `
        <div class="row-item">
@@ -1581,7 +1686,7 @@
        `).join("")
        : `<div class="row-meta" style="padding:12px 14px;">Brak dodatkowych wpływów w tym miesiącu.</div>`;
 
-     // Wydatki stałe (lewa)
+     // Wydatki stałe
      document.getElementById("fixedExpTotalHeader").textContent = fmtPLN(met.fixedAct);
      document.getElementById("fixedExpensesList").innerHTML = (m.fixedExpenses || []).map(r => `
        <div class="row-item no-plan">
@@ -1594,7 +1699,7 @@
        </div>
      `).join("");
 
-     // Wydatki niestałe (prawa)
+     // Wydatki niestałe
      document.getElementById("varExpTotalHeader").textContent = fmtPLN(met.varAct);
      if (!document.getElementById("varExpDate").value) {
        document.getElementById("varExpDate").value = todayISO(curYear, curMonth);
@@ -1616,7 +1721,7 @@
        `).join("")
        : `<div class="row-meta" style="padding:14px;">Brak wpisanych wydatków niestałych. Dodaj powyżej z wyborem dnia w kalendarzu.</div>`;
 
-     // Oszczędności i animacje
+     // Skarbiec
      document.getElementById("savingsViewTotal").textContent = fmtPLN(met.totalSavings);
      document.getElementById("sfOkoIn").value = met.sf.okoIn || 0;
      document.getElementById("sfOkoOut").value = met.sf.okoOut || 0;
@@ -1626,18 +1731,20 @@
      document.getElementById("sumCashCum").textContent = fmtPLN(met.cumCash);
      document.getElementById("sumAllSavingsCum").textContent = fmtPLN(met.totalSavings);
      document.getElementById("goalTargetInput").value = goalTarget;
+     document.getElementById("celSummaryText").textContent =
+       `Łącznie w skarbcu: ${fmtPLN(met.totalSavings)} (OKO: ${fmtPLN(met.cumOko)} + Dom: ${fmtPLN(met.cumCash)})`;
 
-     // Stan złodziejaszka
+     // Złodziejaszek 2.5D
      const thiefActor = document.getElementById("thiefActor");
      document.getElementById("thiefAmtBadge").textContent = fmtPLN(met.unassigned);
      if (met.unassigned > 0) {
        thiefActor.classList.remove("calm");
-       thiefActor.classList.add("stealing");
-       document.getElementById("thiefStatusDesc").textContent = "Wykryto nieprzypisaną różnicę poza rozpisanymi wydatkami";
-       document.getElementById("thiefHeadline").textContent = `Zgarnięte ${fmtPLN(met.unassigned)} poza planem!`;
-       document.getElementById("thiefSubtext").textContent = "Dopisz wydatek w zakładce Wydatki albo odłóż kwotę do oszczędności.";
+       thiefActor.classList.add("sneaking");
+       document.getElementById("thiefStatusDesc").textContent = "Wykryto nieprzypisaną kwotę poza rozpisanymi wydatkami";
+       document.getElementById("thiefHeadline").textContent = `Złodziejaszek czai się na ${fmtPLN(met.unassigned)}!`;
+       document.getElementById("thiefSubtext").textContent = "Dopisz wydatek w zakładce Wydatki albo dorzuć kwotę do oszczędności.";
      } else {
-       thiefActor.classList.remove("stealing");
+       thiefActor.classList.remove("sneaking");
        thiefActor.classList.add("calm");
        document.getElementById("thiefStatusDesc").textContent = "Brak nieprzypisanej nadwyżki";
        document.getElementById("thiefHeadline").textContent = "Czysto w kasie";
@@ -1647,6 +1754,32 @@
      document.getElementById("jsonDumpArea").value = JSON.stringify(state, null, 2);
      renderInspector(m, met);
      bindDynamicInputs(m);
+   }
+
+   function runGnomeInStage(stageId) {
+     const host = document.getElementById(stageId);
+     if (!host) return;
+     const runner = host.querySelector(".leprechaun-runner");
+     const stream = host.querySelector(".coin-stream");
+     if (!runner || !stream) return;
+
+     runner.classList.remove("walking");
+     stream.classList.remove("pouring");
+     void runner.offsetWidth;
+     void stream.offsetWidth;
+     runner.classList.add("walking");
+     stream.classList.add("pouring");
+   }
+
+   function openMonthCloseCelebration() {
+     const modal = document.getElementById("celebrationModal");
+     modal.classList.add("open");
+     runGnomeInStage("dashboardGnomeStage");
+     showToast("🔒 Miesiąc zamknięty! Skrzat sypie złoto do garnca.");
+   }
+
+   function closeMonthCloseCelebration() {
+     document.getElementById("celebrationModal").classList.remove("open");
    }
 
    function inspectBox(key) {
@@ -1689,19 +1822,6 @@
          <div class="inspector-item"><span>Nieprzypisane</span><strong class="num secret-val" style="color:#fda4af;">${fmtPLN(met.unassigned)}</strong></div>
        `;
      }
-   }
-
-   function playLeprechaunAnimation() {
-     openView("savings");
-     const actor = document.getElementById("leprechaunActor");
-     const coin = document.getElementById("goldCoin");
-     actor.classList.remove("marching");
-     coin.classList.remove("active");
-     void actor.offsetWidth;
-     void coin.offsetWidth;
-     actor.classList.add("marching");
-     coin.classList.add("active");
-     showToast("🍀 Zielony krasnal maszeruje i sypie złoto do garnca!");
    }
 
    function bindDynamicInputs(m) {
@@ -1753,7 +1873,6 @@
      });
    }
 
-   // Zdarzenia formularzy i przycisków
    document.querySelectorAll(".tab-pill").forEach(pill => {
      pill.onclick = () => openView(pill.dataset.view);
    });
@@ -1783,7 +1902,7 @@
      m.closed = true;
      saveAppState();
      renderAll();
-     playLeprechaunAnimation();
+     openMonthCloseCelebration();
    };
 
    document.getElementById("reopenMonthBtn").onclick = () => {
@@ -1794,8 +1913,15 @@
      showToast("Odblokowano miesiąc do edycji");
    };
 
-   document.getElementById("triggerLeprechaunBtn").onclick = playLeprechaunAnimation;
-   document.getElementById("replayLeprechaunBtn").onclick = playLeprechaunAnimation;
+   document.getElementById("closeCelebrationBtn").onclick = closeMonthCloseCelebration;
+   document.getElementById("goToSavingsFromModalBtn").onclick = () => {
+     closeMonthCloseCelebration();
+     openView("savings");
+     runGnomeInStage("savingsGnomeStage");
+   };
+
+   document.getElementById("triggerLeprechaunBtn").onclick = () => runGnomeInStage("savingsGnomeStage");
+   document.getElementById("replayLeprechaunBtn").onclick = () => runGnomeInStage("savingsGnomeStage");
 
    ["sfOkoIn", "sfOkoOut", "sfCashIn", "sfCashOut"].forEach(id => {
      document.getElementById(id).onchange = () => {
@@ -1917,6 +2043,28 @@
      renderAll();
      showToast("Wyczyszczono miesiąc");
    };
+
+   // Automatyczne cyklówki: skrzat co 30s, złodziejaszek co 35s gdy jest nieprzypisana kwota
+   setInterval(() => {
+     const savingsTab = document.getElementById("view-savings");
+     const modalOpen = document.getElementById("celebrationModal").classList.contains("open");
+     if (savingsTab && savingsTab.classList.contains("active")) {
+       runGnomeInStage("savingsGnomeStage");
+     } else if (modalOpen) {
+       runGnomeInStage("dashboardGnomeStage");
+     }
+   }, 30000);
+
+   setInterval(() => {
+     const m = ensureMonth();
+     const met = computeMonthMetrics(m);
+     const thiefEl = document.getElementById("thiefActor");
+     if (met.unassigned > 0 && thiefEl) {
+       thiefEl.classList.remove("calm", "sneaking");
+       void thiefEl.offsetWidth;
+       thiefEl.classList.add("sneaking");
+     }
+   }, 35000);
 
    renderAll();
  </script>
