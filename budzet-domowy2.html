@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+ <meta name="theme-color" content="#0a0e0c" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ <title>Budżet Domowy Pro</title>
+ <style>
+   :root {
+     --bg: #0a0e0c;
+     --bg-elev: #111714;
+     --card: #151c19;
+     --card-2: #1b2420;
+     --ink: #f2f7f4;
+     --muted: #93a69d;
+     --line: rgba(255, 255, 255, 0.08);
+     --line-strong: rgba(255, 255, 255, 0.16);
+     --green: #22c55e;
+     --green-dark: #15803d;
+     --green-soft: rgba(34, 197, 94, 0.14);
+     --amber: #f59e0b;
+     --amber-soft: rgba(245, 158, 11, 0.15);
+     --red: #ef4444;
+     --red-soft: rgba(239, 68, 68, 0.16);
+     --blue: #38bdf8;
+     --blue-soft: rgba(56, 189, 248, 0.14);
+     --radius: 18px;
+     --radius-sm: 12px;
+     --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+   }
+
+   body.light {
+     --bg: #f3f6f4;
+     --bg-elev: #ffffff;
+     --card: #ffffff;
+     --card-2: #eef3f0;
+     --ink: #101814;
+     --muted: #586a62;
+     --line: rgba(16, 24, 20, 0.09);
+     --line-strong: rgba(16, 24, 20, 0.18);
+     --green: #16a34a;
+     --green-dark: #15803d;
+     --green-soft: rgba(22, 163, 74, 0.12);
+     --amber: #d97706;
+     --amber-soft: rgba(217, 119, 6, 0.12);
+     --red: #dc2626;
+     --red-soft: rgba(220, 38, 38, 0.12);
+     --blue: #0284c7;
+     --blue-soft: rgba(2, 132, 199, 0.12);
+     --shadow: 0 10px 28px rgba(16, 24, 20, 0.06);
+   }
+
+   * {
+     box-sizing: border-box;
+     -webkit-tap-highlight-color: transparent;
+   }
+
+   html, body {
+     margin: 0;
+     padding: 0;
+     background: var(--bg);
+     color: var(--ink);
+     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+     font-size: 15px;
+     line-height: 1.45;
+     min-height: 100%;
+   }
+
+   .num {
+     font-variant-numeric: tabular-nums;
+   }
+
+   /* TOPBAR */
+   .topbar {
+     position: sticky;
+     top: 0;
+     z-index: 30;
+     background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+     backdrop-filter: blur(16px);
+     -webkit-backdrop-filter: blur(16px);
+     border-bottom: 1px solid var(--line);
+     padding: 12px 16px;
+   }
+
+   .topbar-inner {
+     max-width: 1120px;
+     margin: 0 auto;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 10px;
+     flex-wrap: wrap;
+   }
+
+   .brand {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+   }
+
+   .brand-mark {
+     width: 38px;
+     height: 38px;
+     border-radius: 12px;
+     background: linear-gradient(135deg, var(--green), #059669);
+     display: grid;
+     place-items: center;
+     color: #fff;
+     font-weight: 900;
+     font-size: 18px;
+     box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+   }
+
+   .brand-title {
+     font-weight: 800;
+     font-size: 17px;
+     letter-spacing: -0.02em;
+   }
+
+   .brand-sub {
+     font-size: 12px;
+     color: var(--muted);
+   }
+
+   .controls-right {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     flex-wrap: wrap;
+   }
+
+   .month-switcher {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     background: var(--card);
+     border: 1px solid var(--line);
+     border-radius: 12px;
+     padding: 4px;
+   }
+
+   .month-switcher button {
+     width: 32px;
+     height: 32px;
+     border-radius: 9px;
+     border: none;
+     background: transparent;
+     color: var(--ink);
+     font-weight: 700;
+     cursor: pointer;
+     display: grid;
+     place-items: center;
+   }
+
+   .month-switcher button:hover {
+     background: var(--card-2);
+   }
+
+   .month-label {
+     min-width: 122px;
+     text-align: center;
+     font-weight: 700;
+     font-size: 13px;
+     padding: 0 4px;
+   }
+
+   .icon-btn {
+     height: 40px;
+     padding: 0 12px;
+     border-radius: 12px;
+     border: 1px solid var(--line);
+     background: var(--card);
+     color: var(--ink);
+     font-weight: 700;
+     font-size: 13px;
+     cursor: pointer;
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+   }
+
+   .icon-btn:hover {
+     border-color: var(--line-strong);
+     background: var(--card-2);
+   }
+
+   /* MAIN CONTAINER */
+   .wrap {
+     max-width: 1120px;
+     margin: 0 auto;
+     padding: 16px 16px 104px;
+     display: grid;
+     gap: 16px;
+   }
+
+   .hero-card {
+     background: linear-gradient(145deg, #13251c, #0f1814 60%, #12212b);
+     border: 1px solid rgba(34, 197, 94, 0.24);
+     border-radius: 22px;
+     padding: 20px;
+     box-shadow: var(--shadow);
+     color: #f4faf6;
+     display: grid;
+     gap: 16px;
+   }
+
+   body.light .hero-card {
+     background: linear-gradient(145deg, #14532d, #166534 65%, #0f766e);
+     color: #ffffff;
+     border-color: transparent;
+   }
+
+   .hero-top {
+     display: flex;
+     justify-content: space-between;
+     align-items: flex-start;
+     gap: 14px;
+     flex-wrap: wrap;
+   }
+
+   .hero-kicker {
+     font-size: 12px;
+     text-transform: uppercase;
+     letter-spacing: 0.06em;
+     opacity: 0.8;
+     font-weight: 700;
+   }
+
+   .hero-balance {
+     font-size: clamp(28px, 5vw, 40px);
+     font-weight: 900;
+     letter-spacing: -0.03em;
+     margin-top: 4px;
+   }
+
+   .hero-sub {
+     font-size: 13px;
+     opacity: 0.85;
+     margin-top: 2px;
+   }
+
+   .pill-status {
+     padding: 7px 12px;
+     border-radius: 999px;
+     font-size: 12px;
+     font-weight: 800;
+     background: rgba(255, 255, 255, 0.14);
+     border: 1px solid rgba(255, 255, 255, 0.2);
+     white-space: nowrap;
+   }
+
+   .pill-status.neg {
+     background: rgba(239, 68, 68, 0.28);
+     border-color: rgba(248, 113, 113, 0.5);
+     color: #fecaca;
+   }
+
+   .progress-box {
+     display: grid;
+     gap: 7px;
+   }
+
+   .progress-meta {
+     display: flex;
+     justify-content: space-between;
+     font-size: 12px;
+     opacity: 0.9;
+     font-weight: 600;
+   }
+
+   .progress-track {
+     height: 10px;
+     border-radius: 999px;
+     background: rgba(255, 255, 255, 0.16);
+     overflow: hidden;
+   }
+
+   .progress-fill {
+     height: 100%;
+     width: 0%;
+     background: #4ade80;
+     border-radius: 999px;
+     transition: width 0.28s ease, background 0.28s ease;
+   }
+
+   .progress-fill.warn {
+     background: #fbbf24;
+   }
+
+   .progress-fill.over {
+     background: #f87171;
+   }
+
+   /* KPI GRID */
+   .kpi-grid {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+     gap: 12px;
+   }
+
+   .card {
+     background: var(--card);
+     border: 1px solid var(--line);
+     border-radius: var(--radius);
+     padding: 16px;
+     box-shadow: var(--shadow);
+   }
+
+   .kpi-top {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     font-size: 12px;
+     font-weight: 800;
+     text-transform: uppercase;
+     letter-spacing: 0.05em;
+     color: var(--muted);
+   }
+
+   .kpi-value {
+     font-size: 24px;
+     font-weight: 900;
+     margin: 8px 0 4px;
+     letter-spacing: -0.02em;
+   }
+
+   .kpi-desc {
+     font-size: 12px;
+     color: var(--muted);
+   }
+
+   .two-col {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+     gap: 16px;
+   }
+
+   .section-head {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 10px;
+     margin-bottom: 12px;
+     flex-wrap: wrap;
+   }
+
+   .section-title {
+     margin: 0;
+     font-size: 16px;
+     font-weight: 800;
+     letter-spacing: -0.01em;
+   }
+
+   .section-sub {
+     font-size: 12px;
+     color: var(--muted);
+   }
+
+   /* CATEGORY BARS */
+   .cat-row {
+     padding: 11px 0;
+     border-bottom: 1px solid var(--line);
+     display: grid;
+     gap: 6px;
+   }
+
+   .cat-row:last-child {
+     border-bottom: none;
+     padding-bottom: 0;
+   }
+
+   .cat-top {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 8px;
+   }
+
+   .cat-name-wrap {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     flex-wrap: wrap;
+   }
+
+   .dot {
+     width: 10px;
+     height: 10px;
+     border-radius: 50%;
+     flex-shrink: 0;
+   }
+
+   .badge {
+     font-size: 11px;
+     font-weight: 800;
+     padding: 2px 8px;
+     border-radius: 999px;
+   }
+
+   .badge.ok {
+     background: var(--green-soft);
+     color: var(--green);
+   }
+
+   .badge.warn {
+     background: var(--amber-soft);
+     color: var(--amber);
+   }
+
+   .badge.over {
+     background: var(--red-soft);
+     color: var(--red);
+   }
+
+   .bar-sm {
+     height: 7px;
+     background: var(--card-2);
+     border-radius: 999px;
+     overflow: hidden;
+   }
+
+   .bar-sm > div {
+     height: 100%;
+     border-radius: 999px;
+     transition: width 0.25s ease;
+   }
+
+   /* FORMS & INPUTS */
+   .quick-form {
+     display: grid;
+     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+     gap: 10px;
+     align-items: end;
+   }
+
+   .field {
+     display: grid;
+     gap: 5px;
+   }
+
+   .field label {
+     font-size: 12px;
+     font-weight: 700;
+     color: var(--muted);
+   }
+
+   input, select, textarea {
+     width: 100%;
+     background: var(--bg-elev);
+     color: var(--ink);
+     border: 1px solid var(--line);
+     border-radius: var(--radius-sm);
+     padding: 10px 12px;
+     font-size: 14px;
+     font-family: inherit;
+     outline: none;
+   }
+
+   input:focus, select:focus, textarea:focus {
+     border-color: var(--green);
+   }
+
+   .btn {
+     border: 1px solid var(--line);
+     background: var(--card-2);
+     color: var(--ink);
+     padding: 10px 14px;
+     border-radius: var(--radius-sm);
+     font-weight: 700;
+     font-size: 13px;
+     cursor: pointer;
+     display: inline-flex;
+     align-items: center;
+     justify-content: center;
+     gap: 6px;
+     transition: transform 0.08s ease, background 0.15s ease;
+   }
+
+   .btn:active {
+     transform: scale(0.98);
+   }
+
+   .btn.primary {
+     background: var(--green);
+     color: #ffffff;
+     border-color: transparent;
+   }
+
+   .btn.primary:hover {
+     background: var(--green-dark);
+   }
+
+   .btn.danger {
+     background: var(--red-soft);
+     color: var(--red);
+     border-color: rgba(239, 68, 68, 0.28);
+   }
+
+   .btn.ghost {
+     background: transparent;
+   }
+
+   .btn.sm {
+     padding: 6px 10px;
+     font-size: 12px;
+     border-radius: 9px;
+   }
+
+   /* LIST ITEMS */
+   .tx-list {
+     display: grid;
+     gap: 8px;
+   }
+
+   .tx-item {
+     background: var(--bg-elev);
+     border: 1px solid var(--line);
+     border-radius: 14px;
+     padding: 12px 14px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 12px;
+     flex-wrap: wrap;
+   }
+
+   .tx-main {
+     display: grid;
+     gap: 2px;
+     min-width: 180px;
+     flex: 1;
+   }
+
+   .tx-title {
+     font-weight: 700;
+     font-size: 14px;
+   }
+
+   .tx-meta {
+     font-size: 12px;
+     color: var(--muted);
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     flex-wrap: wrap;
+   }
+
+   .tx-right {
+     display: flex;
+     align-items: center;
+     gap: 8px;
+   }
+
+   .amt-out {
+     font-weight: 800;
+     font-size: 15px;
+     color: var(--ink);
+   }
+
+   .amt-in {
+     font-weight: 800;
+     font-size: 15px;
+     color: var(--green);
+   }
+
+   /* FILTER CHIPS */
+   .chips {
+     display: flex;
+     gap: 6px;
+     flex-wrap: wrap;
+     margin-bottom: 12px;
+   }
+
+   .chip {
+     padding: 6px 11px;
+     border-radius: 999px;
+     border: 1px solid var(--line);
+     background: var(--bg-elev);
+     color: var(--muted);
+     font-size: 12px;
+     font-weight: 700;
+     cursor: pointer;
+   }
+
+   .chip.active {
+     background: var(--green-soft);
+     color: var(--green);
+     border-color: rgba(34, 197, 94, 0.35);
+   }
+
+   /* BOTTOM NAV */
+   .bottom-nav {
+     position: fixed;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     z-index: 35;
+     background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+     backdrop-filter: blur(16px);
+     -webkit-backdrop-filter: blur(16px);
+     border-top: 1px solid var(--line);
+     padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+   }
+
+   .bottom-nav-inner {
+     max-width: 680px;
+     margin: 0 auto;
+     display: grid;
+     grid-template-columns: repeat(4, 1fr);
+     gap: 6px;
+   }
+
+   .nav-item {
+     border: none;
+     background: transparent;
+     color: var(--muted);
+     padding: 7px 6px;
+     border-radius: 12px;
+     font-weight: 800;
+     font-size: 11px;
+     cursor: pointer;
+     display: grid;
+     place-items: center;
+     gap: 3px;
+   }
+
+   .nav-item .ico {
+     font-size: 16px;
+     line-height: 1;
+   }
+
+   .nav-item.active {
+     background: var(--green-soft);
+     color: var(--green);
+   }
+
+   .hidden {
+     display: none !important;
+   }
+
+   .empty {
+     text-align: center;
+     padding: 24px 12px;
+     color: var(--muted);
+     font-size: 13px;
+   }
+
+   /* MODAL */
+   .modal-backdrop {
+     position: fixed;
+     inset: 0;
+     z-index: 50;
+     background: rgba(0, 0, 0, 0.65);
+     backdrop-filter: blur(6px);
+     display: grid;
+     place-items: center;
+     padding: 16px;
+   }
+
+   .modal-card {
+     width: 100%;
+     max-width: 460px;
+     background: var(--card);
+     border: 1px solid var(--line-strong);
+     border-radius: 20px;
+     padding: 18px;
+     box-shadow: var(--shadow);
+     display: grid;
+     gap: 12px;
+   }
+
+   .toast {
+     position: fixed;
+     top: 74px;
+     right: 16px;
+     z-index: 60;
+     background: var(--card);
+     border: 1px solid var(--green);
+     color: var(--ink);
+     padding: 10px 14px;
+     border-radius: 12px;
+     font-size: 13px;
+     font-weight: 700;
+     box-shadow: var(--shadow);
+   }
+
+   @media (max-width: 640px) {
+     .month-label {
+       min-width: 104px;
+       font-size: 12px;
+     }
+     .icon-btn span.hide-sm {
+       display: none;
+     }
+   }
+ </style>
+</head>
+<body>
+ <header class="topbar">
+   <div class="topbar-inner">
+     <div class="brand">
+       <div class="brand-mark">zł</div>
+       <div>
+         <div class="brand-title">Budżet Domowy Pro</div>
+         <div class="brand-sub" id="topbarSubtitle">Pełna kontrola wpływów, stałych i wydatków</div>
+       </div>
+     </div>
+
+     <div class="controls-right">
+       <div class="month-switcher">
+         <button type="button" id="prevMonthBtn" title="Poprzedni miesiąc">◀</button>
+         <div class="month-label num" id="monthLabel">Grudzień 2026</div>
+         <button type="button" id="nextMonthBtn" title="Następny miesiąc">▶</button>
+       </div>
+       <button type="button" class="icon-btn" id="themeToggleBtn" title="Zmień motyw">
+         <span id="themeIcon">☀️</span>
+         <span class="hide-sm" id="themeText">Jasny</span>
+       </button>
+     </div>
+   </div>
+ </header>
+
+ <div id="toastBox" class="toast hidden"></div>
+
+ <main class="wrap">
+   <!-- TAB 1: PULPIT -->
+   <section id="view-dashboard" class="grid" style="gap:16px;">
+     <div class="hero-card">
+       <div class="hero-top">
+         <div>
+           <div class="hero-kicker">Wolny bilans miesiąca (wpływy − stałe − wydatki)</div>
+           <div class="hero-balance num" id="heroBalance">0,00 zł</div>
+           <div class="hero-sub num" id="heroSubline">Dostępne w limitach zmiennych: 0,00 zł</div>
+         </div>
+         <div class="pill-status num" id="heroStatusPill">W normie</div>
+       </div>
+
+       <div class="progress-box">
+         <div class="progress-meta">
+           <span>Wykorzystanie limitów wydatków zmiennych</span>
+           <span class="num" id="heroVarPct">0%</span>
+         </div>
+         <div class="progress-track">
+           <div class="progress-fill" id="heroVarBar"></div>
+         </div>
+       </div>
+     </div>
+
+     <div class="kpi-grid">
+       <div class="card">
+         <div class="kpi-top">
+           <span>Wpływy</span>
+           <span>＋</span>
+         </div>
+         <div class="kpi-value num" id="kpiIncome" style="color:var(--green);">0,00 zł</div>
+         <div class="kpi-desc num" id="kpiIncomeCount">0 pozycji w miesiącu</div>
+       </div>
+
+       <div class="card">
+         <div class="kpi-top">
+           <span>Koszty stałe</span>
+           <span>🔒</span>
+         </div>
+         <div class="kpi-value num" id="kpiFixed">0,00 zł</div>
+         <div class="kpi-desc num" id="kpiFixedCount">0 pozycji stałych</div>
+       </div>
+
+       <div class="card">
+         <div class="kpi-top">
+           <span>Wydatki zmienne</span>
+           <span>🛒</span>
+         </div>
+         <div class="kpi-value num" id="kpiVarSpent">0,00 zł</div>
+         <div class="kpi-desc num" id="kpiVarLimitNote">z limitu 0,00 zł</div>
+       </div>
+
+       <div class="card">
+         <div class="kpi-top">
+           <span>Pozostało w limitach</span>
+           <span>🎯</span>
+         </div>
+         <div class="kpi-value num" id="kpiVarLeft">0,00 zł</div>
+         <div class="kpi-desc" id="kpiVarLeftNote">Suma wolnych środków w kategoriach</div>
+       </div>
+     </div>
+
+     <div class="card">
+       <div class="section-head">
+         <div>
+           <h2 class="section-title">Szybki wpis wydatku lub wpływu</h2>
+           <div class="section-sub">Wpisz nazwę, kwotę i wybierz kategorię — bilans przeliczy się od razu</div>
+         </div>
+       </div>
+       <form id="quickTxForm" class="quick-form">
+         <div class="field">
+           <label for="quickType">Typ</label>
+           <select id="quickType">
+             <option value="expense">Wydatek zmienny</option>
+             <option value="income">Wpływ / przychód</option>
+           </select>
+         </div>
+         <div class="field">
+           <label for="quickTitle">Nazwa pozycji</label>
+           <input type="text" id="quickTitle" placeholder="np. Biedronka, Paliwo, Premia" required />
+         </div>
+         <div class="field">
+           <label for="quickAmount">Kwota (zł)</label>
+           <input type="number" id="quickAmount" step="0.01" min="0" placeholder="0.00" required />
+         </div>
+         <div class="field" id="quickCatWrap">
+           <label for="quickCategory">Kategoria</label>
+           <select id="quickCategory"></select>
+         </div>
+         <div class="field">
+           <label for="quickDate">Dzień miesiąca</label>
+           <input type="date" id="quickDate" />
+         </div>
+         <div class="field">
+           <button type="submit" class="btn primary">＋ Dodaj wpis</button>
+         </div>
+       </form>
+     </div>
+
+     <div class="two-col">
+       <div class="card">
+         <div class="section-head">
+           <div>
+             <h2 class="section-title">Kategorie i limity</h2>
+             <div class="section-sub">Podgląd wydatków względem miesięcznego limitu</div>
+           </div>
+           <button type="button" class="btn sm" id="goCategoriesBtn">Zarządzaj</button>
+         </div>
+         <div id="dashboardCategories"></div>
+       </div>
+
+       <div class="card">
+         <div class="section-head">
+           <div>
+             <h2 class="section-title">Ostatnie wpisy w miesiącu</h2>
+             <div class="section-sub">Kliknij Edytuj, aby zmienić nazwę lub kwotę</div>
+           </div>
+           <button type="button" class="btn sm" id="goExpensesBtn">Wszystkie</button>
+         </div>
+         <div id="dashboardRecentTx"></div>
+       </div>
+     </div>
+   </section>
+
+   <!-- TAB 2: WYDATKI I WPŁYWY -->
+   <section id="view-transactions" class="hidden grid" style="gap:16px;">
+     <div class="card">
+       <div class="section-head">
+         <div>
+           <h2 class="section-title">Dodaj nowy wpis</h2>
+           <div class="section-sub">Każda pozycja ma własną nazwę, kwotę, kategorię i notatkę</div>
+         </div>
+       </div>
+       <form id="fullTxForm" class="quick-form">
+         <div class="field">
+           <label for="txType">Rodzaj</label>
+           <select id="txType">
+             <option value="expense">Wydatek zmienny</option>
+             <option value="income">Wpływ</option>
+           </select>
+         </div>
+         <div class="field">
+           <label for="txTitle">Nazwa wydatku / wpływu</label>
+           <input type="text" id="txTitle" placeholder="np. Zakupy spożywcze, Tankowanie..." required />
+         </div>
+         <div class="field">
+           <label for="txAmount">Kwota (zł)</label>
+           <input type="number" id="txAmount" step="0.01" min="0" placeholder="0.00" required />
+         </div>
+         <div class="field" id="txCatField">
+           <label for="txCategory">Kategoria</label>
+           <select id="txCategory"></select>
+         </div>
+         <div class="field">
+           <label for="txDate">Data</label>
+           <input type="date" id="txDate" />
+         </div>
+         <div class="field">
+           <label for="txNote">Notatka (opcjonalnie)</label>
+           <input type="text" id="txNote" placeholder="np. paragon, przelew..." />
+         </div>
+         <div class="field" style="grid-column: 1 / -1;">
+           <button type="submit" class="btn primary">Zapisz wpis do miesiąca</button>
+         </div>
+       </form>
+     </div>
+
+     <div class="card">
+       <div class="section-head">
+         <div>
+           <h2 class="section-title">Lista wpisów w wybranym miesiącu</h2>
+           <div class="section-sub" id="txFilterSummary">Wszystkie pozycje</div>
+         </div>
+         <input type="text" id="txSearchInput" placeholder="Szukaj po nazwie..." style="max-width:220px;" />
+       </div>
+
+       <div class="chips" id="txFilterChips">
+         <button type="button" class="chip active" data-filter="all">Wszystkie</button>
+         <button type="button" class="chip" data-filter="expense">Tylko wydatki</button>
+         <button type="button" class="chip" data-filter="income">Tylko wpływy</button>
+       </div>
+
+       <div id="fullTxList" class="tx-list"></div>
+     </div>
+   </section>
+
+   <!-- TAB 3: STAŁE I KATEGORIE -->
+   <section id="view-plan" class="hidden grid" style="gap:16px;">
+     <div class="two-col">
+       <div class="card">
+         <div class="section-head">
+           <div>
+             <h2 class="section-title">Koszty stałe w miesiącu</h2>
+             <div class="section-sub">Czynsz, media, raty, abonamenty — z własną nazwą i kwotą</div>
+           </div>
+         </div>
+
+         <form id="fixedForm" class="quick-form" style="margin-bottom:12px;">
+           <div class="field">
+             <label for="fixedName">Nazwa kosztu stałego</label>
+             <input type="text" id="fixedName" placeholder="np. Czynsz, Prąd, Internet" required />
+           </div>
+           <div class="field">
+             <label for="fixedAmount">Kwota (zł)</label>
+             <input type="number" id="fixedAmount" step="0.01" min="0" placeholder="0.00" required />
+           </div>
+           <div class="field">
+             <button type="submit" class="btn primary">＋ Dodaj stały</button>
+           </div>
+         </form>
+
+         <div id="fixedItemsList" class="tx-list"></div>
+       </div>
+
+       <div class="card">
+         <div class="section-head">
+           <div>
+             <h2 class="section-title">Kategorie wydatków i limity</h2>
+             <div class="section-sub">Dodawaj własne kategorie i ustawiaj miesięczne limity</div>
+           </div>
+         </div>
+
+         <form id="categoryForm" class="quick-form" style="margin-bottom:12px;">
+           <div class="field">
+             <label for="catName">Nazwa kategorii</label>
+             <input type="text" id="catName" placeholder="np. Dzieci, Auto, Zdrowie" required />
+           </div>
+           <div class="field">
+             <label for="catLimit">Limit (zł)</label>
+             <input type="number" id="catLimit" step="0.01" min="0" placeholder="0.00" required />
+           </div>
+           <div class="field">
+             <label for="catColor">Kolor</label>
+             <select id="catColor">
+               <option value="#22c55e">Zielony</option>
+               <option value="#38bdf8">Błękitny</option>
+               <option value="#f59e0b">Bursztynowy</option>
+               <option value="#a78bfa">Fioletowy</option>
+               <option value="#fb7185">Koralowy</option>
+             </select>
+           </div>
+           <div class="field">
+             <button type="submit" class="btn primary">＋ Dodaj kategorię</button>
+           </div>
+         </form>
+
+         <div id="categoriesManageList" class="tx-list"></div>
+       </div>
+     </div>
+
+     <div class="card">
+       <div class="section-head">
+         <div>
+           <h2 class="section-title">Szablony i kopiowanie między miesiącami</h2>
+           <div class="section-sub">Przenieś stałe koszty oraz kategorie z poprzedniego miesiąca jednym kliknięciem</div>
+         </div>
+       </div>
+       <div style="display:flex;gap:10px;flex-wrap:wrap;">
+         <button type="button" class="btn" id="copyPrevMonthBtn">↻ Kopiuj stałe i kategorie z poprzedniego miesiąca</button>
+         <button type="button" class="btn danger" id="clearMonthBtn">🗑 Wyczyść dane bieżącego miesiąca</button>
+       </div>
+     </div>
+   </section>
+
+   <!-- TAB 4: DANE I KOPIA JSON -->
+   <section id="view-data" class="hidden grid" style="gap:16px;">
+     <div class="card">
+       <div class="section-head">
+         <div>
+           <h2 class="section-title">Kopia zapasowa i przenoszenie danych (JSON)</h2>
+           <div class="section-sub">Wszystkie dane zapisują się w pamięci przeglądarki na tym urządzeniu</div>
+         </div>
+       </div>
+
+       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+         <button type="button" class="btn primary" id="downloadJsonBtn">⬇ Pobierz plik kopii (.json)</button>
+         <button type="button" class="btn" id="copyJsonBtn">📋 Kopiuj JSON do schowka</button>
+         <button type="button" class="btn" id="applyJsonTextBtn">📥 Wczytaj JSON z pola poniżej</button>
+         <label class="btn" style="cursor:pointer;">
+           📂 Wybierz plik .json
+           <input type="file" id="jsonFileInput" accept=".json,application/json" class="hidden" />
+         </label>
+       </div>
+
+       <div class="field">
+         <label for="jsonRawBox">Podgląd / szybki import i eksport tekstu JSON</label>
+         <textarea id="jsonRawBox" rows="10" spellcheck="false" placeholder="Tutaj pojawi się JSON lub możesz wkleić własną kopię..."></textarea>
+       </div>
+     </div>
+   </section>
+ </main>
+
+ <!-- MODAL EDYCJI -->
+ <div id="editModal" class="modal-backdrop hidden">
+   <div class="modal-card">
+     <div class="section-head" style="margin-bottom:0;">
+       <h3 class="section-title" id="editModalTitle">Edycja pozycji</h3>
+       <button type="button" class="btn sm ghost" id="closeModalBtn">✕</button>
+     </div>
+     <div id="editModalBody" style="display:grid;gap:10px;"></div>
+     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+       <button type="button" class="btn" id="cancelModalBtn">Anuluj</button>
+       <button type="button" class="btn primary" id="saveModalBtn">Zapisz zmiany</button>
+     </div>
+   </div>
+ </div>
+
+ <nav class="bottom-nav">
+   <div class="bottom-nav-inner">
+     <button type="button" class="nav-item active" data-view="dashboard">
+       <span class="ico">📊</span>
+       <span>Pulpit</span>
+     </button>
+     <button type="button" class="nav-item" data-view="transactions">
+       <span class="ico">💳</span>
+       <span>Wydatki</span>
+     </button>
+     <button type="button" class="nav-item" data-view="plan">
+       <span class="ico">⚙️</span>
+       <span>Stałe i limity</span>
+     </button>
+     <button type="button" class="nav-item" data-view="data">
+       <span class="ico">💾</span>
+       <span>Kopia JSON</span>
+     </button>
+   </div>
+ </nav>
+
+ <script>
+   const DB_KEY = "budzet_domowy_pro_v2";
+   const MONTHS_PL = [
+     "Styczeń", "Luty", "Marzec", "Kwiecień", "Maj", "Czerwiec",
+     "Lipiec", "Sierpień", "Wrzesień", "Październik", "Listopad", "Grudzień"
+   ];
+
+   function uid(prefix = "id") {
+     return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+   }
+
+   function createDefaultMonth(year, monthIndex) {
+     const ym = `${year}-${String(monthIndex + 1).padStart(2, "0")}`;
+     return {
+       fixed: [
+         { id: uid("fix"), name: "Czynsz i administracja", amount: 0 },
+         { id: uid("fix"), name: "Prąd i gaz", amount: 0 },
+         { id: uid("fix"), name: "Internet i telefon", amount: 0 }
+       ],
+       categories: [
+         { id: uid("cat"), name: "Jedzenie i zakupy", limit: 0, color: "#22c55e" },
+         { id: uid("cat"), name: "Paliwo i auto", limit: 0, color: "#38bdf8" },
+         { id: uid("cat"), name: "Dom i dzieci", limit: 0, color: "#f59e0b" },
+         { id: uid("cat"), name: "Zdrowie i inne", limit: 0, color: "#a78bfa" }
+       ],
+       transactions: []
+     };
+   }
+
+   function loadDB() {
+     try {
+       const raw = localStorage.getItem(DB_KEY);
+       if (!raw) return { theme: "dark", months: {} };
+       const parsed = JSON.parse(raw);
+       return {
+         theme: parsed.theme === "light" ? "light" : "dark",
+         months: parsed.months && typeof parsed.months === "object" ? parsed.months : {}
+       };
+     } catch {
+       return { theme: "dark", months: {} };
+     }
+   }
+
+   function saveDB() {
+     localStorage.setItem(DB_KEY, JSON.stringify(db));
+   }
+
+   const now = new Date();
+   let viewYear = now.getFullYear();
+   let viewMonth = now.getMonth();
+   let activeFilter = "all";
+   let searchQuery = "";
+   let modalContext = null;
+
+   let db = loadDB();
+
+   function applyTheme() {
+     document.body.classList.toggle("light", db.theme === "light");
+     document.getElementById("themeIcon").textContent = db.theme === "light" ? "🌙" : "☀️";
+     document.getElementById("themeText").textContent = db.theme === "light" ? "Ciemny" : "Jasny";
+   }
+
+   function showToast(msg) {
+     const box = document.getElementById("toastBox");
+     box.textContent = msg;
+     box.classList.remove("hidden");
+     clearTimeout(showToast._timer);
+     showToast._timer = setTimeout(() => box.classList.add("hidden"), 2400);
+   }
+
+   function currentKey(y = viewYear, m = viewMonth) {
+     return `${y}-${String(m + 1).padStart(2, "0")}`;
+   }
+
+   function getMonthData(y = viewYear, m = viewMonth) {
+     const key = currentKey(y, m);
+     if (!db.months[key]) {
+       db.months[key] = createDefaultMonth(y, m);
+       saveDB();
+     }
+     return db.months[key];
+   }
+
+   function fmtPLN(amount) {
+     const n = Number(amount) || 0;
+     return n.toLocaleString("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " zł";
+   }
+
+   function defaultDateForViewMonth() {
+     const y = viewYear;
+     const m = String(viewMonth + 1).padStart(2, "0");
+     const today = new Date();
+     const day = (today.getFullYear() === viewYear && today.getMonth() === viewMonth)
+       ? String(today.getDate()).padStart(2, "0")
+       : "01";
+     return `${y}-${m}-${day}`;
+   }
+
+   function populateCategorySelects(monthData) {
+     const selects = [
+       document.getElementById("quickCategory"),
+       document.getElementById("txCategory")
+     ];
+     selects.forEach(sel => {
+       if (!sel) return;
+       const prevVal = sel.value;
+       sel.innerHTML = monthData.categories.length
+         ? monthData.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join("")
+         : `<option value="">Brak kategorii</option>`;
+       if (monthData.categories.some(c => c.id === prevVal)) {
+         sel.value = prevVal;
+       }
+     });
+   }
+
+   function calcSummary(monthData) {
+     const incomes = monthData.transactions.filter(t => t.type === "income");
+     const expenses = monthData.transactions.filter(t => t.type === "expense");
+
+     const totalIncome = incomes.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+     const totalFixed = monthData.fixed.reduce((acc, f) => acc + (Number(f.amount) || 0), 0);
+     const totalVarSpent = expenses.reduce((acc, t) => acc + (Number(t.amount) || 0), 0);
+     const totalVarLimit = monthData.categories.reduce((acc, c) => acc + (Number(c.limit) || 0), 0);
+     const balance = totalIncome - totalFixed - totalVarSpent;
+     const varLeft = totalVarLimit - totalVarSpent;
+     const varPct = totalVarLimit > 0 ? Math.round((totalVarSpent / totalVarLimit) * 100) : 0;
+
+     const spentByCat = {};
+     monthData.categories.forEach(c => { spentByCat[c.id] = 0; });
+     expenses.forEach(t => {
+       if (t.categoryId && spentByCat[t.categoryId] !== undefined) {
+         spentByCat[t.categoryId] += Number(t.amount) || 0;
+       }
+     });
+
+     return {
+       incomes,
+       expenses,
+       totalIncome,
+       totalFixed,
+       totalVarSpent,
+       totalVarLimit,
+       balance,
+       varLeft,
+       varPct,
+       spentByCat
+     };
+   }
+
+   function renderDashboard(monthData, sum) {
+     document.getElementById("heroBalance").textContent = fmtPLN(sum.balance);
+     document.getElementById("heroSubline").textContent =
+       `Wpływy: ${fmtPLN(sum.totalIncome)} · Stałe: ${fmtPLN(sum.totalFixed)} · Zmienne: ${fmtPLN(sum.totalVarSpent)}`;
+
+     const pill = document.getElementById("heroStatusPill");
+     if (sum.balance < 0) {
+       pill.textContent = "Deficyt w miesiącu";
+       pill.className = "pill-status num neg";
+     } else if (sum.varPct > 100) {
+       pill.textContent = "Przekroczony limit";
+       pill.className = "pill-status num neg";
+     } else if (sum.varPct >= 85) {
+       pill.textContent = "Blisko limitu";
+       pill.className = "pill-status num";
+     } else {
+       pill.textContent = "Budżet pod kontrolą";
+       pill.className = "pill-status num";
+     }
+
+     document.getElementById("heroVarPct").textContent = `${sum.varPct}%`;
+     const bar = document.getElementById("heroVarBar");
+     bar.style.width = `${Math.min(100, Math.max(0, sum.varPct))}%`;
+     bar.className = "progress-fill" + (sum.varPct > 100 ? " over" : sum.varPct >= 85 ? " warn" : "");
+
+     document.getElementById("kpiIncome").textContent = fmtPLN(sum.totalIncome);
+     document.getElementById("kpiIncomeCount").textContent = `${sum.incomes.length} pozycji wpływów`;
+     document.getElementById("kpiFixed").textContent = fmtPLN(sum.totalFixed);
+     document.getElementById("kpiFixedCount").textContent = `${monthData.fixed.length} pozycji stałych`;
+     document.getElementById("kpiVarSpent").textContent = fmtPLN(sum.totalVarSpent);
+     document.getElementById("kpiVarLimitNote").textContent = `z łącznego limitu ${fmtPLN(sum.totalVarLimit)}`;
+     document.getElementById("kpiVarLeft").textContent = fmtPLN(sum.varLeft);
+
+     const catBox = document.getElementById("dashboardCategories");
+     if (!monthData.categories.length) {
+       catBox.innerHTML = `<div class="empty">Brak kategorii. Dodaj je w zakładce „Stałe i limity”.</div>`;
+     } else {
+       catBox.innerHTML = monthData.categories.map(cat => {
+         const spent = sum.spentByCat[cat.id] || 0;
+         const lim = Number(cat.limit) || 0;
+         const pct = lim > 0 ? Math.round((spent / lim) * 100) : 0;
+         const width = lim > 0 ? Math.min(100, pct) : (spent > 0 ? 100 : 0);
+         let badge = `<span class="badge ok">${pct}%</span>`;
+         let barColor = cat.color || "#22c55e";
+         if (lim > 0 && spent > lim) {
+           badge = `<span class="badge over">Przekroczono (${pct}%)</span>`;
+           barColor = "var(--red)";
+         } else if (lim > 0 && pct >= 85) {
+           badge = `<span class="badge warn">Uwaga (${pct}%)</span>`;
+           barColor = "var(--amber)";
+         }
+         return `
+           <div class="cat-row">
+             <div class="cat-top">
+               <div class="cat-name-wrap">
+                 <span class="dot" style="background:${cat.color || '#22c55e'};"></span>
+                 <strong>${escapeHtml(cat.name)}</strong>
+                 ${badge}
+               </div>
+               <div class="num" style="font-weight:700;font-size:13px;">
+                 ${fmtPLN(spent)} <span style="color:var(--muted);font-weight:500;">/ ${fmtPLN(lim)}</span>
+               </div>
+             </div>
+             <div class="bar-sm">
+               <div style="width:${width}%;background:${barColor};"></div>
+             </div>
+           </div>
+         `;
+       }).join("");
+     }
+
+     const recentBox = document.getElementById("dashboardRecentTx");
+     const sorted = [...monthData.transactions].sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.createdAt - a.createdAt);
+     const top5 = sorted.slice(0, 6);
+     if (!top5.length) {
+       recentBox.innerHTML = `<div class="empty">Brak wpisów w tym miesiącu. Użyj szybkiego formularza powyżej.</div>`;
+     } else {
+       recentBox.innerHTML = top5.map(tx => renderTxRow(tx, monthData, true)).join("");
+       bindTxRowButtons(monthData);
+     }
+   }
+
+   function escapeHtml(str) {
+     return String(str || "")
+       .replace(/&/g, "&amp;")
+       .replace(/</g, "&lt;")
+       .replace(/>/g, "&gt;")
+       .replace(/"/g, "&quot;");
+   }
+
+   function getCatName(monthData, catId) {
+     const found = monthData.categories.find(c => c.id === catId);
+     return found ? found.name : "Ogólne";
+   }
+
+   function renderTxRow(tx, monthData, compact = false) {
+     const isIncome = tx.type === "income";
+     const catLabel = isIncome ? "Wpływ" : getCatName(monthData, tx.categoryId);
+     return `
+       <div class="tx-item">
+         <div class="tx-main">
+           <div class="tx-title">${escapeHtml(tx.title)}</div>
+           <div class="tx-meta">
+             <span>${escapeHtml(catLabel)}</span>
+             ${tx.date ? `<span class="num">· ${escapeHtml(tx.date)}</span>` : ""}
+             ${!compact && tx.note ? `<span>· ${escapeHtml(tx.note)}</span>` : ""}
+           </div>
+         </div>
+         <div class="tx-right">
+           <span class="${isIncome ? "amt-in" : "amt-out"} num">
+             ${isIncome ? "+" : "−"}${fmtPLN(tx.amount)}
+           </span>
+           <button type="button" class="btn sm" data-edit-tx="${tx.id}">Edytuj</button>
+           <button type="button" class="btn sm danger" data-del-tx="${tx.id}">✕</button>
+         </div>
+       </div>
+     `;
+   }
+
+   function renderTransactionsView(monthData) {
+     const q = searchQuery.trim().toLowerCase();
+     const filtered = monthData.transactions
+       .filter(t => activeFilter === "all" || t.type === activeFilter)
+       .filter(t => !q || (t.title || "").toLowerCase().includes(q) || (t.note || "").toLowerCase().includes(q))
+       .sort((a, b) => (b.date || "").localeCompare(a.date || "") || b.createdAt - a.createdAt);
+
+     document.getElementById("txFilterSummary").textContent = `Wyświetlono pozycji: ${filtered.length}`;
+     const list = document.getElementById("fullTxList");
+     if (!filtered.length) {
+       list.innerHTML = `<div class="empty">Brak wpisów spełniających kryteria.</div>`;
+     } else {
+       list.innerHTML = filtered.map(tx => renderTxRow(tx, monthData, false)).join("");
+       bindTxRowButtons(monthData);
+     }
+   }
+
+   function renderPlanView(monthData) {
+     const fixedBox = document.getElementById("fixedItemsList");
+     if (!monthData.fixed.length) {
+       fixedBox.innerHTML = `<div class="empty">Brak kosztów stałych w tym miesiącu.</div>`;
+     } else {
+       fixedBox.innerHTML = monthData.fixed.map(item => `
+         <div class="tx-item">
+           <div class="tx-main">
+             <div class="tx-title">${escapeHtml(item.name)}</div>
+             <div class="tx-meta">Koszt stały</div>
+           </div>
+           <div class="tx-right">
+             <strong class="num">${fmtPLN(item.amount)}</strong>
+             <button type="button" class="btn sm" data-edit-fixed="${item.id}">Edytuj</button>
+             <button type="button" class="btn sm danger" data-del-fixed="${item.id}">✕</button>
+           </div>
+         </div>
+       `).join("");
+
+       fixedBox.querySelectorAll("[data-edit-fixed]").forEach(btn => {
+         btn.onclick = () => openFixedModal(monthData, btn.dataset.editFixed);
+       });
+       fixedBox.querySelectorAll("[data-del-fixed]").forEach(btn => {
+         btn.onclick = () => {
+           monthData.fixed = monthData.fixed.filter(f => f.id !== btn.dataset.delFixed);
+           saveDB();
+           renderAll();
+           showToast("Usunięto koszt stały");
+         };
+       });
+     }
+
+     const catBox = document.getElementById("categoriesManageList");
+     if (!monthData.categories.length) {
+       catBox.innerHTML = `<div class="empty">Brak kategorii.</div>`;
+     } else {
+       catBox.innerHTML = monthData.categories.map(cat => `
+         <div class="tx-item">
+           <div class="tx-main">
+             <div class="tx-title" style="display:flex;align-items:center;gap:8px;">
+               <span class="dot" style="background:${cat.color || '#22c55e'};"></span>
+               <span>${escapeHtml(cat.name)}</span>
+             </div>
+             <div class="tx-meta num">Limit miesięczny: ${fmtPLN(cat.limit)}</div>
+           </div>
+           <div class="tx-right">
+             <button type="button" class="btn sm" data-edit-cat="${cat.id}">Edytuj</button>
+             <button type="button" class="btn sm danger" data-del-cat="${cat.id}">✕</button>
+           </div>
+         </div>
+       `).join("");
+
+       catBox.querySelectorAll("[data-edit-cat]").forEach(btn => {
+         btn.onclick = () => openCategoryModal(monthData, btn.dataset.editCat);
+       });
+       catBox.querySelectorAll("[data-del-cat]").forEach(btn => {
+         btn.onclick = () => {
+           monthData.categories = monthData.categories.filter(c => c.id !== btn.dataset.delCat);
+           saveDB();
+           renderAll();
+           showToast("Usunięto kategorię");
+         };
+       });
+     }
+   }
+
+   function bindTxRowButtons(monthData) {
+     document.querySelectorAll("[data-edit-tx]").forEach(btn => {
+       btn.onclick = () => openTxModal(monthData, btn.dataset.editTx);
+     });
+     document.querySelectorAll("[data-del-tx]").forEach(btn => {
+       btn.onclick = () => {
+         monthData.transactions = monthData.transactions.filter(t => t.id !== btn.dataset.delTx);
+         saveDB();
+         renderAll();
+         showToast("Usunięto wpis");
+       };
+     });
+   }
+
+   function openTxModal(monthData, txId) {
+     const tx = monthData.transactions.find(t => t.id === txId);
+     if (!tx) return;
+     document.getElementById("editModalTitle").textContent = "Edytuj wpis";
+     document.getElementById("editModalBody").innerHTML = `
+       <div class="field">
+         <label>Nazwa</label>
+         <input type="text" id="mTxTitle" value="${escapeHtml(tx.title)}" />
+       </div>
+       <div class="field">
+         <label>Kwota (zł)</label>
+         <input type="number" step="0.01" id="mTxAmount" value="${Number(tx.amount) || 0}" />
+       </div>
+       ${tx.type === "expense" ? `
+         <div class="field">
+           <label>Kategoria</label>
+           <select id="mTxCat">
+             ${monthData.categories.map(c => `<option value="${c.id}" ${c.id === tx.categoryId ? "selected" : ""}>${escapeHtml(c.name)}</option>`).join("")}
+           </select>
+         </div>
+       ` : ""}
+       <div class="field">
+         <label>Data</label>
+         <input type="date" id="mTxDate" value="${escapeHtml(tx.date || defaultDateForViewMonth())}" />
+       </div>
+       <div class="field">
+         <label>Notatka</label>
+         <input type="text" id="mTxNote" value="${escapeHtml(tx.note || "")}" />
+       </div>
+     `;
+
+     modalContext = () => {
+       const nextTitle = document.getElementById("mTxTitle").value.trim();
+       if (!nextTitle) return;
+       tx.title = nextTitle;
+       tx.amount = Math.max(0, Number(document.getElementById("mTxAmount").value) || 0);
+       if (tx.type === "expense") {
+         const catSel = document.getElementById("mTxCat");
+         if (catSel) tx.categoryId = catSel.value;
+       }
+       tx.date = document.getElementById("mTxDate").value;
+       tx.note = document.getElementById("mTxNote").value.trim();
+       saveDB();
+       renderAll();
+       showToast("Zapisano zmiany");
+     };
+     document.getElementById("editModal").classList.remove("hidden");
+   }
+
+   function openFixedModal(monthData, fixedId) {
+     const item = monthData.fixed.find(f => f.id === fixedId);
+     if (!item) return;
+     document.getElementById("editModalTitle").textContent = "Edytuj koszt stały";
+     document.getElementById("editModalBody").innerHTML = `
+       <div class="field">
+         <label>Nazwa kosztu stałego</label>
+         <input type="text" id="mFixName" value="${escapeHtml(item.name)}" />
+       </div>
+       <div class="field">
+         <label>Kwota (zł)</label>
+         <input type="number" step="0.01" id="mFixAmount" value="${Number(item.amount) || 0}" />
+       </div>
+     `;
+     modalContext = () => {
+       const n = document.getElementById("mFixName").value.trim();
+       if (!n) return;
+       item.name = n;
+       item.amount = Math.max(0, Number(document.getElementById("mFixAmount").value) || 0);
+       saveDB();
+       renderAll();
+       showToast("Zaktualizowano koszt stały");
+     };
+     document.getElementById("editModal").classList.remove("hidden");
+   }
+
+   function openCategoryModal(monthData, catId) {
+     const cat = monthData.categories.find(c => c.id === catId);
+     if (!cat) return;
+     document.getElementById("editModalTitle").textContent = "Edytuj kategorię";
+     document.getElementById("editModalBody").innerHTML = `
+       <div class="field">
+         <label>Nazwa kategorii</label>
+         <input type="text" id="mCatName" value="${escapeHtml(cat.name)}" />
+       </div>
+       <div class="field">
+         <label>Limit miesięczny (zł)</label>
+         <input type="number" step="0.01" id="mCatLimit" value="${Number(cat.limit) || 0}" />
+       </div>
+     `;
+     modalContext = () => {
+       const n = document.getElementById("mCatName").value.trim();
+       if (!n) return;
+       cat.name = n;
+       cat.limit = Math.max(0, Number(document.getElementById("mCatLimit").value) || 0);
+       saveDB();
+       renderAll();
+       showToast("Zaktualizowano kategorię");
+     };
+     document.getElementById("editModal").classList.remove("hidden");
+   }
+
+   function closeModal() {
+     modalContext = null;
+     document.getElementById("editModal").classList.add("hidden");
+   }
+
+   function renderAll() {
+     applyTheme();
+     document.getElementById("monthLabel").textContent = `${MONTHS_PL[viewMonth]} ${viewYear}`;
+     const monthData = getMonthData(viewYear, viewMonth);
+     populateCategorySelects(monthData);
+
+     const dVal = defaultDateForViewMonth();
+     const qDate = document.getElementById("quickDate");
+     const tDate = document.getElementById("txDate");
+     if (!qDate.value || !qDate.value.startsWith(currentKey())) qDate.value = dVal;
+     if (!tDate.value || !tDate.value.startsWith(currentKey())) tDate.value = dVal;
+
+     const sum = calcSummary(monthData);
+     renderDashboard(monthData, sum);
+     renderTransactionsView(monthData);
+     renderPlanView(monthData);
+
+     document.getElementById("jsonRawBox").value = JSON.stringify(db, null, 2);
+   }
+
+   // NAVIGATION
+   document.querySelectorAll(".nav-item").forEach(btn => {
+     btn.onclick = () => {
+       document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+       btn.classList.add("active");
+       const target = btn.dataset.view;
+       ["dashboard", "transactions", "plan", "data"].forEach(v => {
+         document.getElementById("view-" + v).classList.toggle("hidden", v !== target);
+       });
+     };
+   });
+
+   function switchView(target) {
+     const btn = document.querySelector(`.nav-item[data-view="${target}"]`);
+     if (btn) btn.click();
+   }
+
+   document.getElementById("goCategoriesBtn").onclick = () => switchView("plan");
+   document.getElementById("goExpensesBtn").onclick = () => switchView("transactions");
+
+   // MONTH SWITCHING
+   document.getElementById("prevMonthBtn").onclick = () => {
+     viewMonth--;
+     if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+     renderAll();
+   };
+
+   document.getElementById("nextMonthBtn").onclick = () => {
+     viewMonth++;
+     if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+     renderAll();
+   };
+
+   // THEME
+   document.getElementById("themeToggleBtn").onclick = () => {
+     db.theme = db.theme === "light" ? "dark" : "light";
+     saveDB();
+     applyTheme();
+   };
+
+   // QUICK FORM
+   document.getElementById("quickType").onchange = e => {
+     document.getElementById("quickCatWrap").classList.toggle("hidden", e.target.value === "income");
+   };
+
+   document.getElementById("quickTxForm").onsubmit = e => {
+     e.preventDefault();
+     const monthData = getMonthData();
+     const type = document.getElementById("quickType").value;
+     const title = document.getElementById("quickTitle").value.trim();
+     const amount = Math.max(0, Number(document.getElementById("quickAmount").value) || 0);
+     const categoryId = type === "expense" ? document.getElementById("quickCategory").value : null;
+     const date = document.getElementById("quickDate").value || defaultDateForViewMonth();
+     if (!title) return;
+
+     monthData.transactions.push({
+       id: uid("tx"),
+       type,
+       title,
+       amount,
+       categoryId,
+       date,
+       note: "",
+       createdAt: Date.now()
+     });
+
+     document.getElementById("quickTitle").value = "";
+     document.getElementById("quickAmount").value = "";
+     saveDB();
+     renderAll();
+     showToast(type === "income" ? "Dodano wpływ" : "Dodano wydatek");
+   };
+
+   // FULL TX FORM
+   document.getElementById("txType").onchange = e => {
+     document.getElementById("txCatField").classList.toggle("hidden", e.target.value === "income");
+   };
+
+   document.getElementById("fullTxForm").onsubmit = e => {
+     e.preventDefault();
+     const monthData = getMonthData();
+     const type = document.getElementById("txType").value;
+     const title = document.getElementById("txTitle").value.trim();
+     const amount = Math.max(0, Number(document.getElementById("txAmount").value) || 0);
+     const categoryId = type === "expense" ? document.getElementById("txCategory").value : null;
+     const date = document.getElementById("txDate").value || defaultDateForViewMonth();
+     const note = document.getElementById("txNote").value.trim();
+     if (!title) return;
+
+     monthData.transactions.push({
+       id: uid("tx"),
+       type,
+       title,
+       amount,
+       categoryId,
+       date,
+       note,
+       createdAt: Date.now()
+     });
+
+     document.getElementById("txTitle").value = "";
+     document.getElementById("txAmount").value = "";
+     document.getElementById("txNote").value = "";
+     saveDB();
+     renderAll();
+     showToast("Zapisano pozycję");
+   };
+
+   // FILTERS & SEARCH
+   document.querySelectorAll("#txFilterChips .chip").forEach(chip => {
+     chip.onclick = () => {
+       document.querySelectorAll("#txFilterChips .chip").forEach(c => c.classList.remove("active"));
+       chip.classList.add("active");
+       activeFilter = chip.dataset.filter;
+       renderTransactionsView(getMonthData());
+     };
+   });
+
+   document.getElementById("txSearchInput").oninput = e => {
+     searchQuery = e.target.value;
+     renderTransactionsView(getMonthData());
+   };
+
+   // FIXED & CATEGORY FORMS
+   document.getElementById("fixedForm").onsubmit = e => {
+     e.preventDefault();
+     const monthData = getMonthData();
+     const name = document.getElementById("fixedName").value.trim();
+     const amount = Math.max(0, Number(document.getElementById("fixedAmount").value) || 0);
+     if (!name) return;
+     monthData.fixed.push({ id: uid("fix"), name, amount });
+     document.getElementById("fixedName").value = "";
+     document.getElementById("fixedAmount").value = "";
+     saveDB();
+     renderAll();
+     showToast("Dodano koszt stały");
+   };
+
+   document.getElementById("categoryForm").onsubmit = e => {
+     e.preventDefault();
+     const monthData = getMonthData();
+     const name = document.getElementById("catName").value.trim();
+     const limit = Math.max(0, Number(document.getElementById("catLimit").value) || 0);
+     const color = document.getElementById("catColor").value;
+     if (!name) return;
+     monthData.categories.push({ id: uid("cat"), name, limit, color });
+     document.getElementById("catName").value = "";
+     document.getElementById("catLimit").value = "";
+     saveDB();
+     renderAll();
+     showToast("Dodano kategorię");
+   };
+
+   // COPY PREVIOUS MONTH & CLEAR MONTH
+   document.getElementById("copyPrevMonthBtn").onclick = () => {
+     let py = viewYear;
+     let pm = viewMonth - 1;
+     if (pm < 0) { pm = 11; py--; }
+     const pKey = currentKey(py, pm);
+     const prev = db.months[pKey];
+     if (!prev) {
+       showToast(`Brak zapisanych danych dla ${MONTHS_PL[pm]} ${py}`);
+       return;
+     }
+     const cur = getMonthData();
+     cur.fixed = prev.fixed.map(f => ({ id: uid("fix"), name: f.name, amount: Number(f.amount) || 0 }));
+     cur.categories = prev.categories.map(c => ({ id: uid("cat"), name: c.name, limit: Number(c.limit) || 0, color: c.color || "#22c55e" }));
+     saveDB();
+     renderAll();
+     showToast(`Skopiowano stałe i kategorie z ${MONTHS_PL[pm]} ${py}`);
+   };
+
+   document.getElementById("clearMonthBtn").onclick = () => {
+     if (!confirm(`Wyczyścić wszystkie dane dla ${MONTHS_PL[viewMonth]} ${viewYear}?`)) return;
+     db.months[currentKey()] = createDefaultMonth(viewYear, viewMonth);
+     saveDB();
+     renderAll();
+     showToast("Wyczyszczono miesiąc");
+   };
+
+   // MODAL CONTROLS
+   document.getElementById("closeModalBtn").onclick = closeModal;
+   document.getElementById("cancelModalBtn").onclick = closeModal;
+   document.getElementById("saveModalBtn").onclick = () => {
+     if (typeof modalContext === "function") modalContext();
+     closeModal();
+   };
+
+   // JSON BACKUP / RESTORE
+   document.getElementById("downloadJsonBtn").onclick = () => {
+     const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+     const url = URL.createObjectURL(blob);
+     const a = document.createElement("a");
+     a.href = url;
+     a.download = `budzet-domowy-pro-${currentKey()}.json`;
+     a.click();
+     URL.revokeObjectURL(url);
+     showToast("Pobrano kopię JSON");
+   };
+
+   document.getElementById("copyJsonBtn").onclick = async () => {
+     const txt = JSON.stringify(db, null, 2);
+     try {
+       await navigator.clipboard.writeText(txt);
+       showToast("Skopiowano JSON do schowka");
+     } catch {
+       const box = document.getElementById("jsonRawBox");
+       box.select();
+       document.execCommand("copy");
+       showToast("Zaznaczono i skopiowano JSON");
+     }
+   };
+
+   document.getElementById("applyJsonTextBtn").onclick = () => {
+     try {
+       const raw = document.getElementById("jsonRawBox").value;
+       const parsed = JSON.parse(raw);
+       if (!parsed || typeof parsed !== "object" || !parsed.months) {
+         showToast("Nieprawidłowa struktura JSON");
+         return;
+       }
+       db = {
+         theme: parsed.theme === "light" ? "light" : "dark",
+         months: parsed.months
+       };
+       saveDB();
+       renderAll();
+       showToast("Wczytano kopię JSON");
+     } catch {
+       showToast("Błąd składni JSON");
+     }
+   };
+
+   document.getElementById("jsonFileInput").onchange = e => {
+     const file = e.target.files && e.target.files[0];
+     if (!file) return;
+     const reader = new FileReader();
+     reader.onload = () => {
+       document.getElementById("jsonRawBox").value = String(reader.result || "");
+       document.getElementById("applyJsonTextBtn").click();
+       e.target.value = "";
+     };
+     reader.readAsText(file);
+   };
+
+   renderAll();
+ </script>
+</body>
+</html>
