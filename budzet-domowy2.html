@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -130,9 +129,9 @@
   }
 
   .brand-banner-inner {
-    max-width: 1260px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 10px 14px;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -293,13 +292,13 @@
 
   .icon-btn:active { transform: scale(0.96); }
 
-  /* ZWARTE ZAKŁADKI MIESZCZĄCE SIĘ NA EKRANIE TELEFONU */
+  /* ZAKŁADKI WIDOKÓW */
   .view-tabs {
     position: relative;
     z-index: 10;
-    max-width: 1260px;
+    max-width: 1320px;
     margin: 12px auto 0;
-    padding: 0 12px;
+    padding: 0 14px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 6px;
@@ -331,8 +330,8 @@
       padding: 0 16px;
     }
     .tab-pill {
-      padding: 10px 16px;
-      font-size: 12.5px;
+      padding: 10px 18px;
+      font-size: 13px;
     }
   }
 
@@ -346,13 +345,13 @@
     box-shadow: 0 8px 24px rgba(255, 98, 0, 0.22), inset 0 1px 0 rgba(255,255,255,0.2);
   }
 
-  /* KONTENER WIDOKÓW + KINEMATYCZNE PRZEJŚCIA */
+  /* KONTENER WIDOKÓW */
   .stage {
     position: relative;
     z-index: 5;
-    max-width: 1260px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 14px 14px 48px;
+    padding: 16px 16px 48px;
   }
 
   .view-screen {
@@ -547,7 +546,7 @@
     100% { transform: translateX(100%); }
   }
 
-  /* KAFELKI PULPITU Z EFEKTEM AKTYWNEGO PODGLĄDU */
+  /* KAFELKI PULPITU */
   .dash-tiles {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -682,7 +681,7 @@
     position: relative;
     overflow: hidden;
     width: 100%;
-    max-width: 600px;
+    max-width: 720px;
     background: linear-gradient(160deg, #111c2e 0%, #090e17 100%);
     border: 1px solid rgba(250, 204, 21, 0.55);
     border-radius: var(--r-xl);
@@ -696,7 +695,7 @@
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
-  /* PODZIAŁ WYDATKÓW NA PÓŁ (50/50 NA DUŻYM EKRANIE) */
+  /* PODZIAŁ WYDATKÓW NA PÓŁ */
   .split-expenses {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -705,6 +704,16 @@
   }
 
   @media (max-width: 920px) { .split-expenses { grid-template-columns: 1fr; } }
+
+  /* UKŁAD SKARBCA: LEWA KOLUMNA (FORMULARZ) + SZERSZA PRAWA KOLUMNA NA KINEMATYCZNE SCENY 3D */
+  .savings-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.25fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 1024px) { .savings-layout { grid-template-columns: 1fr; } }
 
   .panel {
     background: var(--card);
@@ -828,20 +837,27 @@
     border-color: rgba(244, 63, 94, 0.38);
   }
 
-  /* KINEMATYCZNE SCENY WIDEO 3D W PROPORCJACH 16:9 BEZ PRZYSŁANIANIA */
+  /* SZEROKA KINEMATYCZNA SCENA WIDEO 3D POD KOMPUTER (21:9 / SZEROKI KADR + DYMKI OBOK POSTACI) */
   .anim-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 205px;
+    aspect-ratio: 21 / 9;
+    min-height: 270px;
     border-radius: var(--r-lg);
-    background: #070b13;
-    border: 1px solid rgba(250, 204, 21, 0.38);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(250, 204, 21, 0.14);
+    background: #060911;
+    border: 1px solid rgba(250, 204, 21, 0.42);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 32px rgba(250, 204, 21, 0.14);
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  @media (max-width: 680px) {
+    .anim-stage {
+      aspect-ratio: 16 / 9;
+      min-height: 215px;
+    }
   }
 
   .anim-stage::after {
@@ -850,24 +866,24 @@
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    box-shadow: inset 0 0 34px rgba(5, 7, 12, 0.85);
+    box-shadow: inset 0 0 38px rgba(5, 7, 12, 0.88);
     border-radius: inherit;
   }
 
   .anim-stage.large-stage {
-    aspect-ratio: 16 / 9;
-    min-height: 230px;
+    aspect-ratio: 21 / 9;
+    min-height: 300px;
   }
 
   .anim-stage.thief-stage {
     border-color: rgba(244, 63, 94, 0.38);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .anim-stage.thief-stage.thief-danger-glow {
     border-color: rgba(244, 63, 94, 0.88);
-    box-shadow: 0 14px 36px rgba(244, 63, 94, 0.3), 0 0 30px rgba(244, 63, 94, 0.24);
+    box-shadow: 0 16px 40px rgba(244, 63, 94, 0.32), 0 0 34px rgba(244, 63, 94, 0.24);
   }
 
   .scene-video {
@@ -876,6 +892,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
     display: block;
     pointer-events: none;
     transition: opacity 0.35s ease, filter 0.35s ease;
@@ -891,25 +908,34 @@
     filter: contrast(1.04) saturate(1.08);
   }
 
-  /* KOMIKSOWE CHMURKI Z ANIMACJĄ MGŁY — POJEDYNCZY MEM NA WEJŚCIE, BEZ ZASŁANIANIA GARNCÓW */
+  /* KOMIKSOWE CHMURKI WYSKAKUJĄCE Z MGŁY — POZA ŚRODKIEM KADRU (NIE ZASŁANIAJĄ POSTACI ANI GARNCÓW) */
   .comic-bubble {
     position: absolute;
     z-index: 4;
-    max-width: 196px;
-    font-size: 10.5px;
+    width: max-content;
+    max-width: min(36%, 245px);
+    font-size: 11.5px;
     font-weight: 850;
-    line-height: 1.28;
-    padding: 7px 11px;
-    border-radius: 15px;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.32);
+    line-height: 1.3;
+    padding: 8px 12px;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(255, 255, 255, 0.34);
     pointer-events: none;
     opacity: 0;
-    filter: blur(10px);
-    transform: scale(0.86) translateY(8px);
+    filter: blur(12px);
+    transform: scale(0.84) translateY(8px);
     transition:
       opacity 0.55s ease,
-      filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (max-width: 680px) {
+    .comic-bubble {
+      max-width: 44%;
+      font-size: 10px;
+      padding: 6px 9px;
+    }
   }
 
   .comic-bubble.visible {
@@ -918,11 +944,10 @@
     transform: scale(1) translateY(0);
   }
 
-  /* Efekt mgły przy zmianie tekstu */
   .comic-bubble.mist-swap {
-    opacity: 0.15;
-    filter: blur(12px);
-    transform: scale(0.92) translateY(-4px);
+    opacity: 0.12;
+    filter: blur(14px);
+    transform: scale(0.9) translateY(-4px);
   }
 
   .comic-bubble .bubble-text {
@@ -931,14 +956,13 @@
     z-index: 2;
   }
 
-  /* Przelatujący obłok mgły przez chmurkę podczas wymiany tekstu */
   .comic-bubble .mist-veil {
     position: absolute;
-    inset: -6px;
+    inset: -8px;
     z-index: 3;
     border-radius: inherit;
-    background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.95), rgba(226, 232, 240, 0.85) 55%, transparent 85%);
-    filter: blur(8px);
+    background: radial-gradient(circle at 35% 45%, rgba(255, 255, 255, 0.96), rgba(226, 232, 240, 0.88) 55%, transparent 85%);
+    filter: blur(9px);
     opacity: 0;
     transform: translateX(-35%) scale(0.9);
     pointer-events: none;
@@ -950,14 +974,14 @@
 
   @keyframes mistSweep {
     0% { opacity: 0; transform: translateX(-40%) scale(0.85); }
-    45% { opacity: 0.96; transform: translateX(0%) scale(1.12); }
+    45% { opacity: 0.96; transform: translateX(0%) scale(1.14); }
     100% { opacity: 0; transform: translateX(40%) scale(0.95); }
   }
 
-  /* Chmurka skrzata w prawym górnym rogu, ogonek w lewo do skrzata, zero zasłaniania kociołka */
+  /* SKRZAT: Dymek w lewym górnym rogu na czystym tle (postacie i kociołek są bliżej prawej/środka) */
   .comic-bubble.gnome-bubble {
-    top: 8px;
-    right: 8px;
+    top: 12px;
+    left: 12px;
     border: 2px solid #facc15;
     background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
     color: #1c1917;
@@ -966,17 +990,17 @@
   .comic-bubble.gnome-bubble::after {
     content: "";
     position: absolute;
-    top: 14px;
-    left: -8px;
-    border-width: 6px 8px 6px 0;
+    top: 16px;
+    right: -9px;
+    border-width: 7px 0 7px 9px;
     border-style: solid;
-    border-color: transparent #facc15 transparent transparent;
+    border-color: transparent transparent transparent #facc15;
   }
 
-  /* Chmurka złodziejaszka w lewym górnym rogu (za plecami złodzieja), nie zasłania worka ani garnca */
+  /* ZŁODZIEJASZEK: Dymek w lewym górnym rogu (za plecami złodzieja), nie zasłania ani postaci, ani garnca po prawej */
   .comic-bubble.thief-bubble {
-    top: 8px;
-    left: 8px;
+    top: 12px;
+    left: 12px;
     border: 2px solid #f43f5e;
     background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
     color: #1f070c;
@@ -985,14 +1009,14 @@
   .comic-bubble.thief-bubble::after {
     content: "";
     position: absolute;
-    bottom: -8px;
-    left: 34px;
-    border-width: 8px 8px 0 0;
+    bottom: -9px;
+    left: 36px;
+    border-width: 9px 9px 0 0;
     border-style: solid;
     border-color: #f43f5e transparent transparent transparent;
   }
 
-  /* CZYSTA BELKA STATUSU POD WIDEO ZŁODZIEJASZKA (ZERO ZASŁANIANIA EKRANU) */
+  /* CZYSTA BELKA STATUSU POD WIDEO ZŁODZIEJASZKA */
   .scene-caption-bar {
     margin-top: 10px;
     background: rgba(5, 7, 12, 0.78);
@@ -1015,7 +1039,7 @@
   .dev-footer {
     position: relative;
     z-index: 5;
-    max-width: 1260px;
+    max-width: 1320px;
     margin: 24px auto 0;
     padding: 18px 16px 34px;
     border-top: 1px solid var(--line);
@@ -1313,9 +1337,9 @@
     </div>
   </section>
 
-  <!-- WIDOK 4: SKARBIEC / OSZCZĘDNOŚCI, KUMULACJA, CEL I ANIMACJE 3D -->
+  <!-- WIDOK 4: SKARBIEC / OSZCZĘDNOŚCI, KUMULACJA, CEL I SZEROKIE SCENY WIDEO 3D -->
   <section id="view-savings" class="view-screen">
-    <div class="split-expenses">
+    <div class="savings-layout">
       <div class="panel">
         <div class="panel-hdr hdr-savings">
           <div>
@@ -1368,8 +1392,8 @@
         </div>
       </div>
 
-      <div style="display:grid;gap:14px;">
-        <!-- SCENA SKRZATA 3D (Gnome.mp4) -->
+      <div style="display:grid;gap:16px;">
+        <!-- SZEROKA SCENA SKRZATA 3D (Gnome.mp4) -->
         <div class="panel">
           <div class="panel-hdr hdr-income">
             <div>
@@ -1379,12 +1403,12 @@
             <button type="button" class="btn emerald" id="replayLeprechaunBtn">▶ Odtwórz</button>
           </div>
 
-          <div style="padding:12px;">
+          <div style="padding:14px;">
             <div class="anim-stage" id="savingsGnomeStage"></div>
           </div>
         </div>
 
-        <!-- SCENA ZŁODZIEJASZKA 3D (Thief111.mp4) — PEŁNE WIDEO + POJEDYNCZY MEM W LEWYM GÓRNYM ROGU + OPIS PONIŻEJ -->
+        <!-- SZEROKA SCENA ZŁODZIEJASZKA 3D (Thief111.mp4) -->
         <div class="panel">
           <div class="panel-hdr" style="background:linear-gradient(90deg, rgba(244, 63, 94, 0.24), rgba(245, 158, 11, 0.14));">
             <div>
@@ -1394,7 +1418,7 @@
             <span class="num secret-val" id="thiefAmtBadge" style="font-size:14px;font-weight:950;color:#fda4af;">0,00 zł</span>
           </div>
 
-          <div style="padding:12px;">
+          <div style="padding:14px;">
             <div class="anim-stage thief-stage" id="thiefStageBox">
               <video
                 id="thiefVideo"
@@ -1471,12 +1495,12 @@
   <div class="dev-signature">
     Budżet Domowy Pro · <strong>Developer by Albert Barcikowski</strong>
   </div>
-  <div>Lokalny magazyn PWA (`localStorage`) · Gotowe do pracy na iPhone i PC</div>
+  <div>Lokalny magazyn PWA (`localStorage`) · Gotowe do pracy na PC i urządzeniach mobilnych</div>
 </footer>
 
 <div id="toast" class="toast"></div>
 
-<!-- WSPÓLNY SZABLON SCENY WIDEO SKRZATA 3D (Gnome.mp4) Z WYSKAKUJĄCĄ CHMURKĄ I MGŁĄ -->
+<!-- SZABLON SCENY WIDEO SKRZATA 3D (Gnome.mp4) Z CHMURKĄ W LEWYM GÓRNYM ROGU -->
 <template id="gnomeSceneTemplate">
   <video
     class="scene-video gnome-video"
@@ -1664,8 +1688,8 @@
     }
   }
 
-  // POJEDYNCZY MEM NA WEJŚCIE DO WIDOKU / KLIKNIĘCIE (ZERO SZYBKICH SKOKÓW CO KILKA SEKUND)
-  function showSingleComicBubble(bubbleEl, linesArray, type, delayMs = 220) {
+  // DOKŁADNIE 1 MEM NA 5 SEKUND DOSTOSOWANY DO WIDEO (BEZ PRZESKAKIWANIA I BEZ ZASŁANIANIA POSTACI)
+  function showSingleComicBubble(bubbleEl, linesArray, type, delayMs = 200) {
     if (!bubbleEl) return;
     const textSpan = bubbleEl.querySelector(".bubble-text");
     const nextLine = pickRandomLine(linesArray, type);
@@ -1673,7 +1697,6 @@
     clearTimeout(bubbleEl._showTimer);
     clearTimeout(bubbleEl._hideTimer);
 
-    // Najpierw schowaj w mgle, żeby wyłonił się 1 konkretny mem dla tej wizyty
     bubbleEl.classList.remove("visible", "mist-swap");
 
     bubbleEl._showTimer = setTimeout(() => {
@@ -1688,13 +1711,13 @@
         bubbleEl.classList.remove("mist-swap");
       }, 320);
 
-      // Po przeczytaniu (5.2 s) chmurka miękko rozpływa się we mgle, odsłaniając w 100% kociołek i animację
+      // Dopasowane dokładnie do 5-sekundowego ujęcia wideo: po 5.0 s chmurka rozpływa się we mgle
       bubbleEl._hideTimer = setTimeout(() => {
         bubbleEl.classList.add("mist-swap");
         setTimeout(() => {
           bubbleEl.classList.remove("visible", "mist-swap");
         }, 450);
-      }, 5200);
+      }, 5000);
     }, delayMs);
   }
 
@@ -1771,7 +1794,6 @@
     }
 
     if (viewName === "savings") {
-      // Wchodzisz w Skarbiec -> startuje 1 świeży mem dla Skrzata i (jeśli jest nadwyżka) 1 mem dla Złodziejaszka
       runGnomeInStage("savingsGnomeStage");
       const m = ensureMonth();
       const met = computeMonthMetrics(m);
@@ -1779,12 +1801,11 @@
       const thiefBubble = document.getElementById("thiefSpeechBubble");
       if (met.unassigned > 0) {
         safePlayVideo(thiefVid, true);
-        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 480);
+        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 300);
       } else {
         hideComicBubble(thiefBubble);
       }
     } else {
-      // Po wyjściu ze Skarbca resetujemy dymki, żeby przy ponownym wejściu wszedł 1 nowy losowy mem
       hideComicBubble(document.querySelector("#savingsGnomeStage .gnome-bubble"));
       hideComicBubble(document.getElementById("thiefSpeechBubble"));
     }
@@ -1980,7 +2001,7 @@
       document.getElementById("thiefHeadline").textContent = `Złodziejaszek podbiera ${fmtPLN(met.unassigned)}!`;
       document.getElementById("thiefSubtext").textContent = "Dopisz wydatek w zakładce Wydatki albo dorzuć kwotę do oszczędności.";
       if (savingsActive && !thiefBubble.classList.contains("visible")) {
-        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 480);
+        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 300);
       }
     } else {
       if (thiefVideo) {
@@ -2008,7 +2029,7 @@
     const vid = host.querySelector("video");
     const bubble = host.querySelector(".gnome-bubble");
     safePlayVideo(vid, true);
-    showSingleComicBubble(bubble, GNOME_LINES, "gnome", 220);
+    showSingleComicBubble(bubble, GNOME_LINES, "gnome", 200);
   }
 
   function openMonthCloseCelebration() {
