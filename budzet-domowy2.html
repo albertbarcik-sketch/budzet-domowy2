@@ -891,17 +891,17 @@
     filter: contrast(1.04) saturate(1.08);
   }
 
-  /* KOMIKSOWE CHMURKI Z ANIMACJĄ MGŁY / ROZMYCIA */
+  /* KOMIKSOWE CHMURKI Z ANIMACJĄ MGŁY — POJEDYNCZY MEM NA WEJŚCIE, BEZ ZASŁANIANIA GARNCÓW */
   .comic-bubble {
     position: absolute;
     z-index: 4;
-    max-width: 215px;
-    font-size: 11px;
+    max-width: 196px;
+    font-size: 10.5px;
     font-weight: 850;
-    line-height: 1.3;
-    padding: 8px 12px;
-    border-radius: 16px;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 255, 255, 0.32);
+    line-height: 1.28;
+    padding: 7px 11px;
+    border-radius: 15px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.32);
     pointer-events: none;
     opacity: 0;
     filter: blur(10px);
@@ -918,7 +918,7 @@
     transform: scale(1) translateY(0);
   }
 
-  /* Efekt mgły przy zmianie tekstu w trakcie wyświetlania */
+  /* Efekt mgły przy zmianie tekstu */
   .comic-bubble.mist-swap {
     opacity: 0.15;
     filter: blur(12px);
@@ -954,9 +954,10 @@
     100% { opacity: 0; transform: translateX(40%) scale(0.95); }
   }
 
+  /* Chmurka skrzata w prawym górnym rogu, ogonek w lewo do skrzata, zero zasłaniania kociołka */
   .comic-bubble.gnome-bubble {
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    right: 8px;
     border: 2px solid #facc15;
     background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
     color: #1c1917;
@@ -965,16 +966,17 @@
   .comic-bubble.gnome-bubble::after {
     content: "";
     position: absolute;
-    bottom: -8px;
-    left: 24px;
-    border-width: 8px 8px 0 0;
+    top: 14px;
+    left: -8px;
+    border-width: 6px 8px 6px 0;
     border-style: solid;
-    border-color: #fef3c7 transparent transparent transparent;
+    border-color: transparent #facc15 transparent transparent;
   }
 
+  /* Chmurka złodziejaszka w lewym górnym rogu (za plecami złodzieja), nie zasłania worka ani garnca */
   .comic-bubble.thief-bubble {
-    top: 10px;
-    right: 10px;
+    top: 8px;
+    left: 8px;
     border: 2px solid #f43f5e;
     background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
     color: #1f070c;
@@ -984,10 +986,10 @@
     content: "";
     position: absolute;
     bottom: -8px;
-    left: 24px;
+    left: 34px;
     border-width: 8px 8px 0 0;
     border-style: solid;
-    border-color: #ffe4e6 transparent transparent transparent;
+    border-color: #f43f5e transparent transparent transparent;
   }
 
   /* CZYSTA BELKA STATUSU POD WIDEO ZŁODZIEJASZKA (ZERO ZASŁANIANIA EKRANU) */
@@ -1382,7 +1384,7 @@
           </div>
         </div>
 
-        <!-- SCENA ZŁODZIEJASZKA 3D (Thief111.mp4) — PEŁNE WIDEO + CHMURKA KOMIKSOWA Z MGŁĄ + OPIS PONIŻEJ -->
+        <!-- SCENA ZŁODZIEJASZKA 3D (Thief111.mp4) — PEŁNE WIDEO + POJEDYNCZY MEM W LEWYM GÓRNYM ROGU + OPIS PONIŻEJ -->
         <div class="panel">
           <div class="panel-hdr" style="background:linear-gradient(90deg, rgba(244, 63, 94, 0.24), rgba(245, 158, 11, 0.14));">
             <div>
@@ -1662,37 +1664,45 @@
     }
   }
 
-  // ANIMACJA PRZEJŚCIA PRZEZ MGŁĘ I LOSOWA ZMIANA NAPISU W CHMURCE
-  function triggerComicBubble(bubbleEl, linesArray, type) {
+  // POJEDYNCZY MEM NA WEJŚCIE DO WIDOKU / KLIKNIĘCIE (ZERO SZYBKICH SKOKÓW CO KILKA SEKUND)
+  function showSingleComicBubble(bubbleEl, linesArray, type, delayMs = 220) {
     if (!bubbleEl) return;
     const textSpan = bubbleEl.querySelector(".bubble-text");
     const nextLine = pickRandomLine(linesArray, type);
 
-    clearTimeout(bubbleEl._swapTimer);
+    clearTimeout(bubbleEl._showTimer);
     clearTimeout(bubbleEl._hideTimer);
 
-    if (bubbleEl.classList.contains("visible")) {
-      // Chmurka już jest na ekranie -> zasłoń mgłą, podmień tekst i odkryj
-      bubbleEl.classList.remove("mist-swap");
-      void bubbleEl.offsetWidth;
-      bubbleEl.classList.add("mist-swap");
+    // Najpierw schowaj w mgle, żeby wyłonił się 1 konkretny mem dla tej wizyty
+    bubbleEl.classList.remove("visible", "mist-swap");
 
-      bubbleEl._swapTimer = setTimeout(() => {
-        if (textSpan) textSpan.textContent = nextLine;
-        else bubbleEl.textContent = nextLine;
-        bubbleEl.classList.remove("mist-swap");
-      }, 420);
-    } else {
-      // Wejście z mgły od zera
+    bubbleEl._showTimer = setTimeout(() => {
       if (textSpan) textSpan.textContent = nextLine;
       else bubbleEl.textContent = nextLine;
-      bubbleEl.classList.add("visible");
-    }
 
-    bubbleEl._hideTimer = setTimeout(() => {
-      bubbleEl.classList.remove("visible");
-      bubbleEl.classList.remove("mist-swap");
-    }, 4400);
+      bubbleEl.classList.add("mist-swap");
+      void bubbleEl.offsetWidth;
+      bubbleEl.classList.add("visible");
+
+      setTimeout(() => {
+        bubbleEl.classList.remove("mist-swap");
+      }, 320);
+
+      // Po przeczytaniu (5.2 s) chmurka miękko rozpływa się we mgle, odsłaniając w 100% kociołek i animację
+      bubbleEl._hideTimer = setTimeout(() => {
+        bubbleEl.classList.add("mist-swap");
+        setTimeout(() => {
+          bubbleEl.classList.remove("visible", "mist-swap");
+        }, 450);
+      }, 5200);
+    }, delayMs);
+  }
+
+  function hideComicBubble(bubbleEl) {
+    if (!bubbleEl) return;
+    clearTimeout(bubbleEl._showTimer);
+    clearTimeout(bubbleEl._hideTimer);
+    bubbleEl.classList.remove("visible", "mist-swap");
   }
 
   function mountGnomeScenes() {
@@ -1706,26 +1716,6 @@
       safePlayVideo(vid, false);
     });
   }
-
-  // CYKLICZNE LOSOWANIE NOWYCH MEMÓW Z PRZEJŚCIEM PRZEZ MGŁĘ
-  setInterval(() => {
-    const savingsActive = document.getElementById("view-savings")?.classList.contains("active");
-    const modalOpen = document.getElementById("celebrationModal")?.classList.contains("open");
-    if (savingsActive) {
-      const gb = document.querySelector("#savingsGnomeStage .gnome-bubble");
-      triggerComicBubble(gb, GNOME_LINES, "gnome");
-      const m = ensureMonth();
-      const met = computeMonthMetrics(m);
-      if (met.unassigned > 0) {
-        const tb = document.getElementById("thiefSpeechBubble");
-        triggerComicBubble(tb, THIEF_LINES, "thief");
-      }
-    }
-    if (modalOpen) {
-      const mb = document.querySelector("#dashboardGnomeStage .gnome-bubble");
-      triggerComicBubble(mb, GNOME_LINES, "gnome");
-    }
-  }, 5000);
 
   const nowDate = new Date();
   let curYear = nowDate.getFullYear();
@@ -1779,16 +1769,26 @@
       void target.offsetWidth;
       target.classList.add("active");
     }
+
     if (viewName === "savings") {
+      // Wchodzisz w Skarbiec -> startuje 1 świeży mem dla Skrzata i (jeśli jest nadwyżka) 1 mem dla Złodziejaszka
       runGnomeInStage("savingsGnomeStage");
       const m = ensureMonth();
       const met = computeMonthMetrics(m);
       const thiefVid = document.getElementById("thiefVideo");
+      const thiefBubble = document.getElementById("thiefSpeechBubble");
       if (met.unassigned > 0) {
-        safePlayVideo(thiefVid, false);
-        triggerComicBubble(document.getElementById("thiefSpeechBubble"), THIEF_LINES, "thief");
+        safePlayVideo(thiefVid, true);
+        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 480);
+      } else {
+        hideComicBubble(thiefBubble);
       }
+    } else {
+      // Po wyjściu ze Skarbca resetujemy dymki, żeby przy ponownym wejściu wszedł 1 nowy losowy mem
+      hideComicBubble(document.querySelector("#savingsGnomeStage .gnome-bubble"));
+      hideComicBubble(document.getElementById("thiefSpeechBubble"));
     }
+
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1960,11 +1960,12 @@
     document.getElementById("celSummaryText").textContent =
       `Łącznie w skarbcu: ${fmtPLN(met.totalSavings)} (OKO: ${fmtPLN(met.cumOko)} + Dom: ${fmtPLN(met.cumCash)})`;
 
-    // Złodziejaszek 3D (Thief111.mp4) — pełne okno 16:9 + opis pod ramką + chmurka myśli z mgłą
+    // Złodziejaszek 3D (Thief111.mp4)
     const thiefVideo = document.getElementById("thiefVideo");
     const thiefStageBox = document.getElementById("thiefStageBox");
     const thiefCaptionBar = document.getElementById("thiefCaptionBar");
     const thiefBubble = document.getElementById("thiefSpeechBubble");
+    const savingsActive = document.getElementById("view-savings")?.classList.contains("active");
     document.getElementById("thiefAmtBadge").textContent = fmtPLN(met.unassigned);
 
     if (met.unassigned > 0) {
@@ -1978,7 +1979,9 @@
       document.getElementById("thiefStatusDesc").textContent = "Wykryto nieprzypisaną kwotę poza rozpisanymi wydatkami";
       document.getElementById("thiefHeadline").textContent = `Złodziejaszek podbiera ${fmtPLN(met.unassigned)}!`;
       document.getElementById("thiefSubtext").textContent = "Dopisz wydatek w zakładce Wydatki albo dorzuć kwotę do oszczędności.";
-      triggerComicBubble(thiefBubble, THIEF_LINES, "thief");
+      if (savingsActive && !thiefBubble.classList.contains("visible")) {
+        showSingleComicBubble(thiefBubble, THIEF_LINES, "thief", 480);
+      }
     } else {
       if (thiefVideo) {
         thiefVideo.classList.remove("thief-active");
@@ -1987,7 +1990,7 @@
       }
       if (thiefStageBox) thiefStageBox.classList.remove("thief-danger-glow");
       if (thiefCaptionBar) thiefCaptionBar.classList.remove("danger-bar");
-      if (thiefBubble) thiefBubble.classList.remove("visible");
+      hideComicBubble(thiefBubble);
       document.getElementById("thiefStatusDesc").textContent = "Brak nieprzypisanej nadwyżki";
       document.getElementById("thiefHeadline").textContent = "Czysto w kasie";
       document.getElementById("thiefSubtext").textContent = "Nie ma kwoty nieprzypisanej wiszącej w powietrzu.";
@@ -2005,7 +2008,7 @@
     const vid = host.querySelector("video");
     const bubble = host.querySelector(".gnome-bubble");
     safePlayVideo(vid, true);
-    triggerComicBubble(bubble, GNOME_LINES, "gnome");
+    showSingleComicBubble(bubble, GNOME_LINES, "gnome", 220);
   }
 
   function openMonthCloseCelebration() {
@@ -2017,6 +2020,7 @@
 
   function closeMonthCloseCelebration() {
     document.getElementById("celebrationModal").classList.remove("open");
+    hideComicBubble(document.querySelector("#dashboardGnomeStage .gnome-bubble"));
   }
 
   function inspectBox(key) {
@@ -2158,7 +2162,6 @@
   document.getElementById("goToSavingsFromModalBtn").onclick = () => {
     closeMonthCloseCelebration();
     openView("savings");
-    runGnomeInStage("savingsGnomeStage");
   };
 
   document.getElementById("triggerLeprechaunBtn").onclick = () => runGnomeInStage("savingsGnomeStage");
